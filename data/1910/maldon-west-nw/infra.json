@@ -1,0 +1,575 @@
+[
+ {
+  "id": "MW-0001",
+  "type": "platform",
+  "name": "Maldon West west platform",
+  "pos": [
+   238.49,
+   175.15,
+   45.52
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0001.dae",
+  "status": "traced",
+  "era": "1890s",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "footprint measured; height inferred",
+  "parent": null,
+  "bbox_m": [
+   30.7,
+   118.7,
+   2.4
+  ],
+  "tris": 116,
+  "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); drawn thin on the map (about 2 m for 75-85 m), working width likely 3-4.5 m; see corrections doc item 5; top at rail level +0.92 m.",
+  "corrections": []
+ },
+ {
+  "id": "MW-0002",
+  "type": "platform",
+  "name": "Maldon West east platform",
+  "pos": [
+   249.5,
+   172.46,
+   45.52
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0002.dae",
+  "status": "traced",
+  "era": "1890s",
+  "sources": [
+   "OS25 1890s map (NLS)",
+   "photo-informed"
+  ],
+  "confidence": "footprint measured; height inferred",
+  "parent": null,
+  "bbox_m": [
+   37.1,
+   124.7,
+   2.4
+  ],
+  "tris": 120,
+  "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); 9 m at the road end then 4-5 m; the 1957 group photo supports the 9 m; top at rail level +0.92 m.",
+  "corrections": []
+ },
+ {
+  "id": "MW-0003",
+  "type": "canopy",
+  "name": "Maldon West west platform canopy",
+  "pos": [
+   246.88,
+   136.04,
+   45.52
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0003.dae",
+  "status": "traced",
+  "era": "1890s",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "extent along the platform from the map; depth, height and post spacing inferred",
+  "parent": null,
+  "bbox_m": [
+   9.8,
+   27.0,
+   6.4
+  ],
+  "tris": 574,
+  "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); lean-to roof 3.0 m deep along the platform edge, eaves 3.55 m above the platform falling to the track side, posts every 4 m (guessed).",
+  "corrections": []
+ },
+ {
+  "id": "MW-0004",
+  "type": "canopy",
+  "name": "Maldon West east platform canopy",
+  "pos": [
+   255.1,
+   146.83,
+   45.52
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0004.dae",
+  "status": "traced",
+  "era": "1890s",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "extent along the platform from the map; depth, height and post spacing inferred",
+  "parent": null,
+  "bbox_m": [
+   17.3,
+   48.0,
+   6.4
+  ],
+  "tris": 1024,
+  "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); lean-to roof 3.0 m deep along the platform edge, eaves 3.55 m above the platform falling to the track side, posts every 4 m (guessed).",
+  "corrections": []
+ },
+ {
+  "id": "MW-0006",
+  "type": "building",
+  "name": "Maldon West west platform building",
+  "pos": [
+   243.12,
+   134.65,
+   44.92
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0006.dae",
+  "status": "traced",
+  "era": "1890s",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "footprint measured; height, roof and windows inferred",
+  "parent": null,
+  "bbox_m": [
+   10.3,
+   20.8,
+   7.7
+  ],
+  "tris": 66,
+  "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); plain gabled box, no windows or doors yet.",
+  "corrections": []
+ },
+ {
+  "id": "MW-0007",
+  "type": "building",
+  "name": "Maldon West east platform annex",
+  "pos": [
+   255.3,
+   161.58,
+   44.92
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0007.dae",
+  "status": "traced",
+  "era": "1890s",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "footprint measured; height, roof and windows inferred",
+  "parent": null,
+  "bbox_m": [
+   4.0,
+   9.3,
+   7.4
+  ],
+  "tris": 54,
+  "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); plain gabled box, no windows or doors yet.",
+  "corrections": []
+ },
+ {
+  "id": "MW-0008",
+  "type": "station",
+  "name": "Maldon West booking office (road level)",
+  "pos": [
+   254.46,
+   102.3,
+   47.0
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0008.dae",
+  "status": "traced",
+  "era": "1890s",
+  "sources": [
+   "OS25 1890s map (NLS)",
+   "photo-informed"
+  ],
+  "confidence": "footprint measured; height, roof and chimney inferred",
+  "parent": null,
+  "bbox_m": [
+   15.6,
+   12.5,
+   17.2
+  ],
+  "tris": 458,
+  "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); cottage-style block over the north portal modelled from the 1910 photograph: steep slate roof, two chimney stacks, half-timbered porch gable, bay window. The porch is on the platform side, linking the two stairwells (Jon); the bay window is on the road side (guessed); heights are inferred.",
+  "corrections": []
+ },
+ {
+  "id": "MW-0010",
+  "type": "stairs",
+  "name": "Maldon West west covered stairway",
+  "pos": [
+   250.28,
+   111.96,
+   46.55
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0010.dae",
+  "status": "traced",
+  "era": "1890s",
+  "sources": [
+   "OS25 1890s map (NLS)",
+   "photo-informed"
+  ],
+  "confidence": "footprint measured; flights, landings, boarding, glazing and roof steps read from the pre-1938 photograph (maldon-west-25_o.jpg); rise and widths inferred",
+  "parent": "MW-0008",
+  "bbox_m": [
+   4.6,
+   12.3,
+   10.3
+  ],
+  "tris": 5380,
+  "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); Covered stairway: three diagonal flights joined by two short landings, weatherboarded below and glazed above, with a hopper ventilator at each landing, a glazed roof that steps up at each landing, and brick walling and piers under it. Rises towards the corridor (the ledge).",
+  "corrections": []
+ },
+ {
+  "id": "MW-0014",
+  "type": "building",
+  "name": "House north-west of the yard",
+  "pos": [
+   244.6,
+   74.08,
+   51.7
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0014.dae",
+  "status": "traced",
+  "era": "1890s",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "footprint measured; height and roof inferred",
+  "parent": null,
+  "bbox_m": [
+   12.1,
+   8.7,
+   10.2
+  ],
+  "tris": 78,
+  "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); plain gabled box.",
+  "corrections": []
+ },
+ {
+  "id": "MW-0015",
+  "type": "building",
+  "name": "House west of the yard",
+  "pos": [
+   240.18,
+   57.82,
+   53.41
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0015.dae",
+  "status": "traced",
+  "era": "1890s",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "footprint measured; height and roof inferred",
+  "parent": null,
+  "bbox_m": [
+   8.8,
+   15.0,
+   10.2
+  ],
+  "tris": 86,
+  "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); plain gabled box.",
+  "corrections": []
+ },
+ {
+  "id": "MW-0024",
+  "type": "road",
+  "name": "Spital Road (nw tile)",
+  "pos": [
+   249.93,
+   26.33,
+   54.83
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0024.dae",
+  "status": "traced",
+  "era": "1890s",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "line from the 25-inch map and the old road ridge in the LIDAR where mapped, else INFERRED; widths estimated",
+  "parent": null,
+  "bbox_m": [
+   17.8,
+   54.8,
+   0.6
+  ],
+  "tris": 200,
+  "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); continuous and level over the deck.",
+  "corrections": []
+ },
+ {
+  "id": "MW-0028",
+  "type": "track",
+  "name": "Maldon West station west road (NW tile)",
+  "pos": [
+   239.75,
+   181.76,
+   46.73
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0028.dae",
+  "status": "traced",
+  "era": "1889-1957",
+  "sources": [
+   "OS25 1890s map (NLS)",
+   "photo-informed"
+  ],
+  "confidence": "line from the 1890s map (about 1-2 m); two tracks through the tunnel and the station (Jon, from the 1960s photograph and the map: two sets of rails 3.3 m apart at the mouth), double on to Maldon East at the peak (ECC survey)",
+  "parent": null,
+  "bbox_m": [
+   40.9,
+   151.1,
+   0.4
+  ],
+  "tris": 4060,
+  "notes": "Two tracks through the tunnel (3.27 m centres) and the platforms (flaring to 4.6 m) and on north to Maldon East. South of the tunnel mouth the east track curves away as the main line and the west track runs on as the yard siding. After the LNER singled the line (1923-24) the roads merged north of the platforms (build with MW_ERA=later). The yard sidings are separate.",
+  "corrections": []
+ },
+ {
+  "id": "MW-0029",
+  "type": "track",
+  "name": "Maldon West station east road (NW tile)",
+  "pos": [
+   241.63,
+   188.16,
+   46.73
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0029.dae",
+  "status": "traced",
+  "era": "1889-1957",
+  "sources": [
+   "OS25 1890s map (NLS)",
+   "photo-informed"
+  ],
+  "confidence": "line from the 1890s map (about 1-2 m); two tracks through the tunnel and the station (Jon, from the 1960s photograph and the map: two sets of rails 3.3 m apart at the mouth), double on to Maldon East at the peak (ECC survey)",
+  "parent": null,
+  "bbox_m": [
+   37.2,
+   136.3,
+   0.4
+  ],
+  "tris": 3662,
+  "notes": "Two tracks through the tunnel (3.27 m centres) and the platforms (flaring to 4.6 m) and on north to Maldon East. South of the tunnel mouth the east track curves away as the main line and the west track runs on as the yard siding. After the LNER singled the line (1923-24) the roads merged north of the platforms (build with MW_ERA=later). The yard sidings are separate.",
+  "corrections": []
+ },
+ {
+  "id": "MW-0040",
+  "type": "lamp",
+  "name": "Maldon West west platform lamps",
+  "pos": [
+   235.64,
+   173.43,
+   47.92
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0040.dae",
+  "status": "traced",
+  "era": "1889-1957",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "inferred",
+  "parent": "MW-0001",
+  "bbox_m": [
+   24.3,
+   105.7,
+   3.6
+  ],
+  "tris": 168,
+  "notes": "Platform lamps every 18 m (guessed spacing and type).",
+  "corrections": []
+ },
+ {
+  "id": "MW-0041",
+  "type": "lamp",
+  "name": "Maldon West east platform lamps",
+  "pos": [
+   251.91,
+   168.12,
+   47.92
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0041.dae",
+  "status": "traced",
+  "era": "1889-1957",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "inferred",
+  "parent": "MW-0002",
+  "bbox_m": [
+   29.9,
+   104.3,
+   3.6
+  ],
+  "tris": 168,
+  "notes": "Platform lamps every 18 m (guessed spacing and type).",
+  "corrections": []
+ },
+ {
+  "id": "MW-0042",
+  "type": "planting",
+  "name": "Maldon West west platform hanging baskets",
+  "pos": [
+   247.67,
+   136.1,
+   50.57
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0042.dae",
+  "status": "hypothesis",
+  "era": "1889-1939",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "DRESSING: station-garden hanging baskets typical of the period; spacing guessed",
+  "parent": "MW-0003",
+  "bbox_m": [
+   6.5,
+   23.7,
+   0.5
+  ],
+  "tris": 280,
+  "notes": "A basket on every second canopy post, on a bracket facing the platform: the line kept in peak condition (c.1910). Safe to hide.",
+  "corrections": []
+ },
+ {
+  "id": "MW-0043",
+  "type": "planting",
+  "name": "Maldon West east platform hanging baskets",
+  "pos": [
+   253.94,
+   147.71,
+   50.57
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0043.dae",
+  "status": "hypothesis",
+  "era": "1889-1939",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "DRESSING: station-garden hanging baskets typical of the period; spacing guessed",
+  "parent": "MW-0004",
+  "bbox_m": [
+   14.4,
+   46.4,
+   0.5
+  ],
+  "tris": 490,
+  "notes": "A basket on every second canopy post, on a bracket facing the platform: the line kept in peak condition (c.1910). Safe to hide.",
+  "corrections": []
+ },
+ {
+  "id": "MW-0044",
+  "type": "sign",
+  "name": "MALDON WEST nameboards",
+  "pos": [
+   244.45,
+   174.11,
+   47.92
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0044.dae",
+  "status": "hypothesis",
+  "era": "1889-1957",
+  "sources": [
+   "OS25 1890s map (NLS)",
+   "photo-informed"
+  ],
+  "confidence": "DRESSING: three boards per platform, facing the track; lettering style and spacing guessed",
+  "parent": null,
+  "bbox_m": [
+   45.8,
+   85.7,
+   1.8
+  ],
+  "tris": 156,
+  "notes": "Navy boards with white lettering and border on white posts. The real GER board style is not yet checked against a photograph.",
+  "corrections": []
+ },
+ {
+  "id": "MW-0045",
+  "type": "furniture",
+  "name": "Platform benches",
+  "pos": [
+   250.76,
+   143.05,
+   47.92
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0045.dae",
+  "status": "hypothesis",
+  "era": "1889-1957",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "DRESSING: wooden benches, positions invented",
+  "parent": null,
+  "bbox_m": [
+   11.4,
+   6.5,
+   0.9
+  ],
+  "tris": 96,
+  "notes": "Two benches per platform.",
+  "corrections": []
+ },
+ {
+  "id": "MW-0046",
+  "type": "furniture",
+  "name": "Milk churns and luggage trolley",
+  "pos": [
+   248.65,
+   171.37,
+   47.92
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0046.dae",
+  "status": "hypothesis",
+  "era": "1889-1957",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "DRESSING: typical platform props, positions invented",
+  "parent": null,
+  "bbox_m": [
+   8.3,
+   28.6,
+   1.2
+  ],
+  "tris": 248,
+  "notes": "Four churns and a barrow on the east platform.",
+  "corrections": []
+ },
+ {
+  "id": "MW-0047",
+  "type": "fence",
+  "name": "White post-and-rail fence along the cutting tops (NW tile)",
+  "pos": [
+   202.49,
+   186.85,
+   56.79
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0047.dae",
+  "status": "hypothesis",
+  "era": "1889-1957",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "DRESSING: boundary fence along the traced cutting edges; style guessed",
+  "parent": null,
+  "bbox_m": [
+   32.6,
+   135.4,
+   2.0
+  ],
+  "tris": 1392,
+  "notes": "Posts every 2.4 m and a top rail, painted white: the line kept in peak condition.",
+  "corrections": []
+ }
+]

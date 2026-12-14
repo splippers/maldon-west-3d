@@ -34,6 +34,7 @@ button.on{background:var(--accent);color:#1b1608;border-color:var(--accent)}
   <h1>Maldon West station</h1>
   <p>The Permanent Way &middot; reconstruction in progress</p>
   <div class="body">
+    <div class="row" id="eras"></div>
     <div class="row" id="views"></div>
     <div class="row"><button id="tour">&#9654; Fly the tour (loops)</button></div>
     <p>Drag to look around &middot; scroll or pinch to zoom &middot; right-drag or two fingers to move.</p>
@@ -47,7 +48,7 @@ button.on{background:var(--accent);color:#1b1608;border-color:var(--accent)}
 <script>
 (async()=>{
 const $=id=>document.getElementById(id);
-
+const ERAS=[['1889','1889'],['1910','1910']];
 const VIEWS=[
  ['Overview',[322,300,72],[262,345,30]],
  ['Booking office',[236,392,46],[262,360,34]],
@@ -90,8 +91,9 @@ async function tourStart(){if(!PATH){try{PATH=await (await fetch('data/path.json
 $('tour').onclick=()=>tourOn?tourStop():tourStart();
 R.domElement.addEventListener('pointerdown',()=>{if(tourOn){tourStop();ctl.target.copy(cam.position).addScaledVector(cam.getWorldDirection(new THREE.Vector3()),60);}});
 for(const [lab,p,t] of VIEWS){const b=document.createElement('button');b.textContent=lab;b.onclick=()=>goTo(p,t);$('views').appendChild(b);}
+const eb=[];for(const [lab,era] of ERAS){const b=document.createElement('button');b.textContent=lab;b.onclick=async()=>{eb.forEach(x=>x.classList.remove('on'));b.classList.add('on');tourStop();await loadEra(era);};eb.push(b);$('eras').appendChild(b);}
 $('hide').onclick=()=>{const h=$('hud');h.classList.toggle('min');$('hide').innerHTML=h.classList.contains('min')?'+':'&minus;';};
-await loadEra('1889');
+eb[0].classList.add('on');await loadEra('1889');
 if(innerWidth<600)$('hud').classList.add('min');
 let last=performance.now();
 (function loop(now){requestAnimationFrame(loop);const dt=Math.min(.1,(now-last)/1000);last=now;
