@@ -282,8 +282,8 @@
   "type": "track",
   "name": "Maldon West station west road (NE tile)",
   "pos": [
-   7.26,
-   83.05,
+   7.19,
+   83.12,
    46.74
   ],
   "heading_deg": 0,
@@ -297,8 +297,8 @@
   "confidence": "line from the 1890s map (about 1-2 m); two tracks through the tunnel and the station (Jon, from the 1960s photograph and the map: two sets of rails 3.3 m apart at the mouth), double on to Maldon East at the peak (ECC survey)",
   "parent": null,
   "bbox_m": [
-   22.2,
-   75.9,
+   22.4,
+   75.5,
    0.4
   ],
   "tris": 2030,
@@ -310,8 +310,8 @@
   "type": "track",
   "name": "Maldon West station east road (NE tile)",
   "pos": [
-   8.86,
-   89.98,
+   8.31,
+   89.93,
    46.74
   ],
   "heading_deg": 0,
@@ -325,8 +325,8 @@
   "confidence": "line from the 1890s map (about 1-2 m); two tracks through the tunnel and the station (Jon, from the 1960s photograph and the map: two sets of rails 3.3 m apart at the mouth), double on to Maldon East at the peak (ECC survey)",
   "parent": null,
   "bbox_m": [
-   25.4,
-   88.3,
+   24.3,
+   88.2,
    0.4
   ],
   "tris": 2362,
