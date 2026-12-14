@@ -1,0 +1,192 @@
+[
+ {
+  "id": "MW-0014",
+  "type": "goods_shed",
+  "name": "Maldon West goods shed (Maldon Metals Ltd, survives)",
+  "pos": [
+   2.95,
+   92.23,
+   43.43
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0014.dae",
+  "status": "traced",
+  "era": "1890s-present",
+  "sources": [
+   "OS25 1890s map (NLS)",
+   "photo-informed"
+  ],
+  "confidence": "footprint measured; height inferred",
+  "parent": null,
+  "bbox_m": [
+   15.7,
+   46.9,
+   9.7
+  ],
+  "tris": 426,
+  "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); 46 x 14 m; the surviving building has a round window in the gable (not yet modelled). Detailed from weststationgoodsshed1.jpg (the surviving building, Maldon Metals): corner and bay pilasters, stone string course, a wide arched opening and a blind arch with a window in the gable, round window in a stone ring, six bays along the siding side. Bay widths and the number of bays are estimates; the photograph is of a modern view.",
+  "corrections": []
+ },
+ {
+  "id": "MW-0022",
+  "type": "building",
+  "name": "Maldon West weighing machine",
+  "pos": [
+   3.59,
+   193.92,
+   47.23
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0022.dae",
+  "status": "traced",
+  "era": "1890s",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "footprint measured",
+  "parent": null,
+  "bbox_m": [
+   7.6,
+   5.5,
+   0.5
+  ],
+  "tris": 10,
+  "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); low platform.",
+  "corrections": []
+ },
+ {
+  "id": "MW-0035",
+  "type": "track",
+  "name": "Maldon West yard: main (SE tile)",
+  "pos": [
+   43.2,
+   128.83,
+   44.79
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0035.dae",
+  "status": "hypothesis",
+  "era": "1889-1959",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "INFERRED from the 1890s map: number, spacing and points of the sidings uncertain",
+  "parent": null,
+  "bbox_m": [
+   31.3,
+   257.8,
+   2.6
+  ],
+  "tris": 2106,
+  "notes": "Read by eye from the 25-inch map; at the tunnel mouth two sets of rails 3.3 m apart, the east one curving away as the main line to Woodham Ferrers and the west one running on as the yard siding (Jon). Points are not modelled. The BR-era sketch gives two 1080 ft sidings, a 486 ft shed road and a 105 ft dock road (see refmaterial/Maldon/MWSketch.jpg).",
+  "corrections": []
+ },
+ {
+  "id": "MW-0036",
+  "type": "track",
+  "name": "Maldon West yard: siding west (SE tile)",
+  "pos": [
+   23.86,
+   128.67,
+   44.82
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0036.dae",
+  "status": "hypothesis",
+  "era": "1889-1959",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "INFERRED from the 1890s map: number, spacing and points of the sidings uncertain",
+  "parent": null,
+  "bbox_m": [
+   14.1,
+   257.0,
+   2.5
+  ],
+  "tris": 2088,
+  "notes": "Read by eye from the 25-inch map; at the tunnel mouth two sets of rails 3.3 m apart, the east one curving away as the main line to Woodham Ferrers and the west one running on as the yard siding (Jon). Points are not modelled. The BR-era sketch gives two 1080 ft sidings, a 486 ft shed road and a 105 ft dock road (see refmaterial/Maldon/MWSketch.jpg).",
+  "corrections": []
+ },
+ {
+  "id": "MW-0037",
+  "type": "track",
+  "name": "Maldon West yard: shed siding (SE tile)",
+  "pos": [
+   11.97,
+   121.16,
+   44.81
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0037.dae",
+  "status": "hypothesis",
+  "era": "1889-1959",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "INFERRED from the 1890s map: number, spacing and points of the sidings uncertain",
+  "parent": null,
+  "bbox_m": [
+   18.3,
+   243.8,
+   2.5
+  ],
+  "tris": 1988,
+  "notes": "Read by eye from the 25-inch map; at the tunnel mouth two sets of rails 3.3 m apart, the east one curving away as the main line to Woodham Ferrers and the west one running on as the yard siding (Jon). Points are not modelled. The BR-era sketch gives two 1080 ft sidings, a 486 ft shed road and a 105 ft dock road (see refmaterial/Maldon/MWSketch.jpg).",
+  "corrections": []
+ },
+ {
+  "id": "MW-0038",
+  "type": "track",
+  "name": "Maldon West yard: dock spur (SE tile)",
+  "pos": [
+   1.66,
+   115.97,
+   45.93
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0038.dae",
+  "status": "hypothesis",
+  "era": "1889-1959",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "INFERRED from the 1890s map: number, spacing and points of the sidings uncertain",
+  "parent": null,
+  "bbox_m": [
+   11.5,
+   118.8,
+   1.4
+  ],
+  "tris": 960,
+  "notes": "Read by eye from the 25-inch map; at the tunnel mouth two sets of rails 3.3 m apart, the east one curving away as the main line to Woodham Ferrers and the west one running on as the yard siding (Jon). Points are not modelled. The BR-era sketch gives two 1080 ft sidings, a 486 ft shed road and a 105 ft dock road (see refmaterial/Maldon/MWSketch.jpg).",
+  "corrections": []
+ },
+ {
+  "id": "MW-0039",
+  "type": "rolling_stock",
+  "name": "Open goods wagons on the west siding",
+  "pos": [
+   23.73,
+   151.01,
+   46.91
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0039.dae",
+  "status": "hypothesis",
+  "era": "1889-1959",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "DRESSING: typical period wagons placed for scale; not from a source",
+  "parent": null,
+  "bbox_m": [
+   5.4,
+   85.0,
+   2.3
+  ],
+  "tris": 324,
+  "notes": "Three plain open wagons, invented positions. Safe to delete.",
+  "corrections": []
+ }
+]

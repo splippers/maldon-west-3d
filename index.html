@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maldon West in 3D - The Permanent Way</title>
+<meta name="description" content="Maldon West station rebuilt in 3D. Reconstruction in progress: look around, fly the tunnel, switch era.">
+<style>
+:root{color-scheme:dark;--bg:#14181a;--fg:#ece7d8;--dim:#a8b0a9;--accent:#d9a441;--panel:rgba(20,24,26,.88)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:15px/1.45 Georgia,serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#hud{position:fixed;left:12px;top:12px;max-width:21rem;background:var(--panel);border:1px solid #2c3436;border-radius:10px;padding:12px 14px;backdrop-filter:blur(4px)}
+#hud h1{font-size:1.05rem;margin:0 0 2px;color:var(--accent);font-weight:600}
+#hud p{margin:.2rem 0;color:var(--dim);font-size:.85rem}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+button{font:inherit;font-size:.85rem;background:#222a2c;color:var(--fg);border:1px solid #3a4548;border-radius:7px;padding:6px 10px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.on{background:var(--accent);color:#1b1608;border-color:var(--accent)}
+#bar{position:fixed;left:0;top:0;height:3px;background:var(--accent);width:0;transition:width .2s}
+#load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--dim);font-size:1rem;z-index:5;text-align:center;padding:24px}
+#foot{position:fixed;left:12px;right:12px;bottom:8px;font-size:.75rem;color:#c9d0c8;text-shadow:0 1px 3px #000;pointer-events:none}
+#hide{position:absolute;right:8px;top:6px;padding:0 7px;font-size:1rem;line-height:1.3}
+#hud.min .body{display:none}
+@media (max-width:600px){#hud{right:12px;max-width:none}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0"></canvas>
+<div id="bar"></div>
+<div id="load"><div>Loading Maldon West&hellip;<br><small id="lp">about 20 MB the first time</small></div></div>
+<div id="hud">
+  <button id="hide" title="Hide or show panel">&minus;</button>
+  <h1>Maldon West station</h1>
+  <p>The Permanent Way &middot; reconstruction in progress</p>
+  <div class="body">
+    <div class="row" id="eras"></div>
+    <div class="row" id="views"></div>
+    <div class="row"><button id="tour">&#9654; Fly the tour (loops)</button></div>
+    <p>Drag to look around &middot; scroll or pinch to zoom &middot; right-drag or two fingers to move.</p>
+    <p>Evidence is incomplete and details will change. If you remember the station, tell us what we have got wrong.</p>
+  </div>
+</div>
+<div id="foot">#thepermanentway #craicken &middot; Ground levels: contains Environment Agency information &copy; Environment Agency and/or database right, Open Government Licence v3.0. Building outlines traced from the OS 25-inch map of Essex (1890s), courtesy of the National Library of Scotland. Roads and paths: &copy; OpenStreetMap contributors, ODbL. Heights and details are partly inferred.</div>
+<script src="lib/three.min.js"></script>
+<script src="lib/ColladaLoader.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script>
+(async()=>{
+const $=id=>document.getElementById(id);
+const ERAS=[['1889','1889'],['1910','1910']];
+const VIEWS=[
+ ['Overview',[322,300,72],[262,345,30]],
+ ['Booking office',[236,392,46],[262,360,34]],
+ ['Into the tunnel',[262,372,30.5],[262,300,29]],
+ ['Platforms',[254.2,381.7,29.4],[248,406,29.2]]];
+const R=new THREE.WebGLRenderer({canvas:$('c'),antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.setSize(innerWidth,innerHeight);
+const S=new THREE.Scene();S.background=new THREE.Color(0xb9ccdc);S.fog=new THREE.Fog(0xb9ccdc,260,1100);
+S.add(new THREE.HemisphereLight(0xffffff,0x667755,1.0));const sun=new THREE.DirectionalLight(0xfff2d8,.9);sun.position.set(-200,-300,500);S.add(sun);
+const cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.3,3000);cam.up.set(0,0,1);cam.position.set(322,300,72);
+const ctl=new THREE.OrbitControls(cam,R.domElement);ctl.target.set(262,345,30);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.maxPolarAngle=Math.PI*.97;ctl.minDistance=.5;ctl.maxDistance=900;ctl.screenSpacePanning=true;
+addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();});
+let world=null,tourOn=false,tourT=0,PATH=null,fly=null;
+const L=new THREE.ColladaLoader(),tl=new THREE.TextureLoader();
+let total=0,done=0;const tick=()=>{done++;$('bar').style.width=Math.min(100,done/Math.max(total,1)*100)+'%';};
+async function loadEra(era){
+  $('load').style.display='flex';$('bar').style.width='0';
+  if(world){S.remove(world);world.traverse(o=>{if(o.geometry)o.geometry.dispose();});}
+  world=new THREE.Group();S.add(world);total=0;done=0;
+  const B='data/'+era+'/';const man=await (await fetch(B+'MANIFEST.json')).json();
+  const HM=new Map();const jobs=[];
+  total=man.length*2;
+  for(const e of man){const ox=256*e.i,oy=256*e.j;const buf=new Float32Array(await (await fetch(B+e.tile+'/terrain.r32')).arrayBuffer());
+    for(let i=0;i<256;i++)for(let j=0;j<256;j++)HM.set((ox+j)+','+(oy+255-i),buf[i*256+j]);tick();}
+  const hz=(X,Y,fx,fy)=>{let v=HM.get(X+','+Y);if(v!==undefined)return v;v=HM.get(fx+','+fy);return v===undefined?0:v};
+  for(const e of man){const n=B+e.tile,ox=256*e.i,oy=256*e.j;
+    const NV=257,pos=new Float32Array(NV*NV*3),uv=new Float32Array(NV*NV*2),idx=[];
+    for(let r=0;r<NV;r++)for(let c=0;c<NV;c++){const X=ox+c,Y=oy+255-r;const fx=Math.min(ox+255,X),fy=Math.max(oy,Math.min(oy+255,Y));const k=r*NV+c;pos[k*3]=X+.5;pos[k*3+1]=Y+.5;pos[k*3+2]=hz(X,Y,fx,fy);uv[k*2]=(X+.5-ox)/256;uv[k*2+1]=(Y+.5-oy)/256;}
+    for(let r=0;r<NV-1;r++)for(let c=0;c<NV-1;c++){const a=r*NV+c,b=a+1,d=a+NV,f=d+1;idx.push(a,d,b,b,d,f);}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
+    const tex=tl.load(n+'/ground_1024.png');tex.anisotropy=4;world.add(new THREE.Mesh(g,new THREE.MeshLambertMaterial({map:tex,side:THREE.DoubleSide})));
+    const inf=await (await fetch(n+'/infra.json')).json();total+=inf.length;
+    for(const r of inf){jobs.push(new Promise(res=>L.load(n+'/'+r.mesh,d=>{d.scene.rotation.set(0,0,0);const w=new THREE.Group();w.position.set(ox+r.pos[0],oy+r.pos[1],r.pos[2]-21);w.add(d.scene);world.add(w);tick();res();},undefined,()=>{tick();res();})));}
+    tick();}
+  await Promise.all(jobs);
+  $('load').style.display='none';$('bar').style.width='100%';setTimeout(()=>$('bar').style.width='0',600);
+}
+function goTo(p,t,ms=1400){tourStop();const a=cam.position.clone(),b=new THREE.Vector3(...p),ta=ctl.target.clone(),tb=new THREE.Vector3(...t),t0=performance.now();fly=now=>{let k=Math.min(1,(now-t0)/ms);k=k*k*(3-2*k);cam.position.lerpVectors(a,b,k);ctl.target.lerpVectors(ta,tb,k);if(k>=1)fly=null;};}
+function tourStop(){tourOn=false;$('tour').innerHTML='&#9654; Fly the tour (loops)';$('tour').classList.remove('on');}
+async function tourStart(){if(!PATH){try{PATH=await (await fetch('data/path.json')).json();}catch(e){return;}}fly=null;tourOn=true;$('tour').innerHTML='&#10073;&#10073; Stop the tour';$('tour').classList.add('on');tourT=0;}
+$('tour').onclick=()=>tourOn?tourStop():tourStart();
+R.domElement.addEventListener('pointerdown',()=>{if(tourOn){tourStop();ctl.target.copy(cam.position).addScaledVector(cam.getWorldDirection(new THREE.Vector3()),60);}});
+for(const [lab,p,t] of VIEWS){const b=document.createElement('button');b.textContent=lab;b.onclick=()=>goTo(p,t);$('views').appendChild(b);}
+const eb=[];for(const [lab,era] of ERAS){const b=document.createElement('button');b.textContent=lab;b.onclick=async()=>{eb.forEach(x=>x.classList.remove('on'));b.classList.add('on');tourStop();await loadEra(era);};eb.push(b);$('eras').appendChild(b);}
+$('hide').onclick=()=>{const h=$('hud');h.classList.toggle('min');$('hide').innerHTML=h.classList.contains('min')?'+':'&minus;';};
+eb[0].classList.add('on');await loadEra('1889');
+if(innerWidth<600)$('hud').classList.add('min');
+let last=performance.now();
+(function loop(now){requestAnimationFrame(loop);const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(fly)fly(now);
+  if(tourOn&&PATH){tourT=(tourT+dt*30)%PATH.length;const i=Math.floor(tourT),j=(i+1)%PATH.length,f=tourT-i,a=PATH[i],b=PATH[j];
+    cam.position.set(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f);
+    cam.lookAt(a[3]+(b[3]-a[3])*f,a[4]+(b[4]-a[4])*f,a[5]+(b[5]-a[5])*f);}
+  else{ctl.update();}
+  R.render(S,cam);})(last);
+})();
+</script>
+</body>
+</html>
