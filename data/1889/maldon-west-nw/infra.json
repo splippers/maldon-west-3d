@@ -167,8 +167,8 @@
   "type": "building",
   "name": "Maldon West brick tower",
   "pos": [
-   247.37,
-   104.81,
+   246.74,
+   104.66,
    47.52
   ],
   "heading_deg": 0,
@@ -195,9 +195,9 @@
   "type": "stairs",
   "name": "Maldon West west covered stairway",
   "pos": [
-   250.28,
-   111.96,
-   46.55
+   249.65,
+   111.84,
+   46.65
   ],
   "heading_deg": 0,
   "mesh": "meshes/mw-0011.dae",
@@ -210,9 +210,9 @@
   "confidence": "footprint measured; flights, landings, boarding, glazing and roof steps read from the pre-1938 photograph (maldon-west-25_o.jpg); rise and widths inferred",
   "parent": "MW-0008",
   "bbox_m": [
-   4.6,
-   12.3,
-   10.3
+   5.8,
+   12.4,
+   10.2
   ],
   "tris": 5380,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); Covered stairway: three diagonal flights joined by two short landings, weatherboarded below and glazed above, with a hopper ventilator at each landing, a glazed roof that steps up at each landing, and brick walling and piers under it. Rises towards the corridor (the ledge).",
@@ -304,8 +304,8 @@
   "type": "track",
   "name": "Maldon West station west road (NW tile)",
   "pos": [
-   239.77,
-   180.5,
+   239.7,
+   180.22,
    46.73
   ],
   "heading_deg": 0,
@@ -320,10 +320,10 @@
   "parent": null,
   "bbox_m": [
    40.9,
-   154.4,
+   153.2,
    0.4
   ],
-  "tris": 4152,
+  "tris": 4126,
   "notes": "Two tracks through the tunnel (3.27 m centres) and the platforms (flaring to 4.6 m) and on north to Maldon East. South of the tunnel mouth the east track curves away as the main line and the west track runs on as the yard siding. After the LNER singled the line (1923-24) the roads merged north of the platforms (build with MW_ERA=later). The yard sidings are separate.",
   "corrections": []
  },
@@ -332,8 +332,8 @@
   "type": "track",
   "name": "Maldon West station east road (NW tile)",
   "pos": [
-   241.45,
-   188.13,
+   241.29,
+   188.6,
    46.73
   ],
   "heading_deg": 0,
@@ -348,10 +348,10 @@
   "parent": null,
   "bbox_m": [
    37.7,
-   138.3,
+   137.9,
    0.4
   ],
-  "tris": 3714,
+  "tris": 3688,
   "notes": "Two tracks through the tunnel (3.27 m centres) and the platforms (flaring to 4.6 m) and on north to Maldon East. South of the tunnel mouth the east track curves away as the main line and the west track runs on as the yard siding. After the LNER singled the line (1923-24) the roads merged north of the platforms (build with MW_ERA=later). The yard sidings are separate.",
   "corrections": []
  },

@@ -166,9 +166,9 @@
   "type": "track",
   "name": "Maldon West yard: dock spur (SW tile)",
   "pos": [
-   254.6,
-   67.07,
-   44.63
+   254.65,
+   67.18,
+   44.68
   ],
   "heading_deg": 0,
   "mesh": "meshes/mw-0034.dae",
@@ -180,11 +180,11 @@
   "confidence": "INFERRED from the 1890s map: number, spacing and points of the sidings uncertain",
   "parent": null,
   "bbox_m": [
-   11.6,
-   134.5,
-   2.6
+   11.4,
+   133.1,
+   2.5
   ],
-  "tris": 3528,
+  "tris": 3490,
   "notes": "Read by eye from the 25-inch map; at the tunnel mouth two sets of rails 3.3 m apart, the east one curving away as the main line to Woodham Ferrers and the west one running on as the yard siding (Jon). Points are not modelled. The BR-era sketch gives two 1080 ft sidings, a 486 ft shed road and a 105 ft dock road (see refmaterial/Maldon/MWSketch.jpg).",
   "corrections": []
  }
