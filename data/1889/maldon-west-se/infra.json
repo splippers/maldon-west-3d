@@ -59,9 +59,9 @@
   "type": "track",
   "name": "Maldon West yard: main (SE tile)",
   "pos": [
-   43.2,
-   128.83,
-   44.79
+   43.21,
+   128.86,
+   44.63
   ],
   "heading_deg": 0,
   "mesh": "meshes/mw-0035.dae",
@@ -73,11 +73,11 @@
   "confidence": "INFERRED from the 1890s map: number, spacing and points of the sidings uncertain",
   "parent": null,
   "bbox_m": [
-   31.3,
+   31.8,
    257.8,
-   2.6
+   2.7
   ],
-  "tris": 2106,
+  "tris": 6804,
   "notes": "Read by eye from the 25-inch map; at the tunnel mouth two sets of rails 3.3 m apart, the east one curving away as the main line to Woodham Ferrers and the west one running on as the yard siding (Jon). Points are not modelled. The BR-era sketch gives two 1080 ft sidings, a 486 ft shed road and a 105 ft dock road (see refmaterial/Maldon/MWSketch.jpg).",
   "corrections": []
  },
@@ -87,8 +87,8 @@
   "name": "Maldon West yard: siding west (SE tile)",
   "pos": [
    23.86,
-   128.67,
-   44.82
+   128.68,
+   44.66
   ],
   "heading_deg": 0,
   "mesh": "meshes/mw-0036.dae",
@@ -100,11 +100,11 @@
   "confidence": "INFERRED from the 1890s map: number, spacing and points of the sidings uncertain",
   "parent": null,
   "bbox_m": [
-   14.1,
-   257.0,
-   2.5
+   14.6,
+   257.1,
+   2.7
   ],
-  "tris": 2088,
+  "tris": 6752,
   "notes": "Read by eye from the 25-inch map; at the tunnel mouth two sets of rails 3.3 m apart, the east one curving away as the main line to Woodham Ferrers and the west one running on as the yard siding (Jon). Points are not modelled. The BR-era sketch gives two 1080 ft sidings, a 486 ft shed road and a 105 ft dock road (see refmaterial/Maldon/MWSketch.jpg).",
   "corrections": []
  },
@@ -114,8 +114,8 @@
   "name": "Maldon West yard: shed siding (SE tile)",
   "pos": [
    11.97,
-   121.16,
-   44.81
+   121.19,
+   44.65
   ],
   "heading_deg": 0,
   "mesh": "meshes/mw-0037.dae",
@@ -127,11 +127,11 @@
   "confidence": "INFERRED from the 1890s map: number, spacing and points of the sidings uncertain",
   "parent": null,
   "bbox_m": [
-   18.3,
-   243.8,
-   2.5
+   18.8,
+   243.9,
+   2.7
   ],
-  "tris": 1988,
+  "tris": 6420,
   "notes": "Read by eye from the 25-inch map; at the tunnel mouth two sets of rails 3.3 m apart, the east one curving away as the main line to Woodham Ferrers and the west one running on as the yard siding (Jon). Points are not modelled. The BR-era sketch gives two 1080 ft sidings, a 486 ft shed road and a 105 ft dock road (see refmaterial/Maldon/MWSketch.jpg).",
   "corrections": []
  },
@@ -141,8 +141,8 @@
   "name": "Maldon West yard: dock spur (SE tile)",
   "pos": [
    1.66,
-   115.97,
-   45.93
+   115.99,
+   45.77
   ],
   "heading_deg": 0,
   "mesh": "meshes/mw-0038.dae",
@@ -154,16 +154,16 @@
   "confidence": "INFERRED from the 1890s map: number, spacing and points of the sidings uncertain",
   "parent": null,
   "bbox_m": [
-   11.5,
-   118.8,
-   1.4
+   12.0,
+   118.9,
+   1.6
   ],
-  "tris": 960,
+  "tris": 3118,
   "notes": "Read by eye from the 25-inch map; at the tunnel mouth two sets of rails 3.3 m apart, the east one curving away as the main line to Woodham Ferrers and the west one running on as the yard siding (Jon). Points are not modelled. The BR-era sketch gives two 1080 ft sidings, a 486 ft shed road and a 105 ft dock road (see refmaterial/Maldon/MWSketch.jpg).",
   "corrections": []
  },
  {
-  "id": "MW-0039",
+  "id": "MW-0041",
   "type": "rolling_stock",
   "name": "Open goods wagons on the west siding",
   "pos": [
@@ -172,7 +172,7 @@
    46.91
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0039.dae",
+  "mesh": "meshes/mw-0041.dae",
   "status": "hypothesis",
   "era": "1889-1959",
   "sources": [

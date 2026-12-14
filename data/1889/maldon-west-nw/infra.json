@@ -214,7 +214,7 @@
    12.3,
    10.2
   ],
-  "tris": 4684,
+  "tris": 5404,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); Covered stairway: three diagonal flights joined by two short landings, weatherboarded below and glazed above, with a hopper ventilator at each landing, a glazed roof that steps up at each landing, and brick walling and piers under it. Rises towards the corridor (the ledge).",
   "corrections": []
  },
@@ -273,40 +273,12 @@
   "corrections": []
  },
  {
-  "id": "MW-0024",
-  "type": "building",
-  "name": "Brick walls along the road edge and the platform backs",
-  "pos": [
-   240.31,
-   14.67,
-   46.72
-  ],
-  "heading_deg": 0,
-  "mesh": "meshes/mw-0024.dae",
-  "status": "traced",
-  "era": "1890s",
-  "sources": [
-   "OS25 1890s map (NLS)",
-   "photo-informed"
-  ],
-  "confidence": "positions from the traced road edge and platform polygons; height 1.1 m, blue engineering brick over the tunnel (survey), red elsewhere, all estimated",
-  "parent": null,
-  "bbox_m": [
-   177.8,
-   340.8,
-   12.7
-  ],
-  "tris": 7640,
-  "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); the Essex survey records a blue-brick wall on the east side of Spital Road above the south cutting; walls elsewhere are inferred from Jon's reading of the photographs, not measured.",
-  "corrections": []
- },
- {
   "id": "MW-0026",
   "type": "road",
   "name": "Spital Road (nw tile)",
   "pos": [
-   250.01,
-   26.15,
+   249.93,
+   26.33,
    54.83
   ],
   "heading_deg": 0,
@@ -319,11 +291,11 @@
   "confidence": "line from the 25-inch map and the old road ridge in the LIDAR where mapped, else INFERRED; widths estimated",
   "parent": null,
   "bbox_m": [
-   20.0,
-   55.7,
-   0.7
+   17.8,
+   54.8,
+   0.6
   ],
-  "tris": 1000,
+  "tris": 200,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); continuous and level over the deck.",
   "corrections": []
  },
@@ -332,9 +304,9 @@
   "type": "track",
   "name": "Maldon West station west road (NW tile)",
   "pos": [
-   239.78,
-   180.34,
-   46.89
+   239.77,
+   180.38,
+   46.73
   ],
   "heading_deg": 0,
   "mesh": "meshes/mw-0030.dae",
@@ -347,11 +319,11 @@
   "confidence": "line from the 1890s map (about 1-2 m); two tracks through the tunnel and the station (Jon, from the 1960s photograph and the map: two sets of rails 3.3 m apart at the mouth), double on to Maldon East at the peak (ECC survey)",
   "parent": null,
   "bbox_m": [
-   40.4,
-   154.5,
-   0.3
+   40.9,
+   154.7,
+   0.4
   ],
-  "tris": 1286,
+  "tris": 4152,
   "notes": "Two tracks through the tunnel (3.27 m centres) and the platforms (flaring to 4.6 m) and on north to Maldon East. South of the tunnel mouth the east track curves away as the main line and the west track runs on as the yard siding. After the LNER singled the line (1923-24) the roads merged north of the platforms (build with MW_ERA=later). The yard sidings are separate.",
   "corrections": []
  },
@@ -360,9 +332,9 @@
   "type": "track",
   "name": "Maldon West station east road (NW tile)",
   "pos": [
-   241.48,
-   189.43,
-   46.89
+   241.66,
+   186.62,
+   46.73
   ],
   "heading_deg": 0,
   "mesh": "meshes/mw-0031.dae",
@@ -376,15 +348,15 @@
   "parent": null,
   "bbox_m": [
    37.2,
-   134.5,
-   0.3
+   139.5,
+   0.4
   ],
-  "tris": 1116,
+  "tris": 3742,
   "notes": "Two tracks through the tunnel (3.27 m centres) and the platforms (flaring to 4.6 m) and on north to Maldon East. South of the tunnel mouth the east track curves away as the main line and the west track runs on as the yard siding. After the LNER singled the line (1923-24) the roads merged north of the platforms (build with MW_ERA=later). The yard sidings are separate.",
   "corrections": []
  },
  {
-  "id": "MW-0040",
+  "id": "MW-0042",
   "type": "lamp",
   "name": "Maldon West west platform lamps",
   "pos": [
@@ -393,7 +365,7 @@
    47.92
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0040.dae",
+  "mesh": "meshes/mw-0042.dae",
   "status": "traced",
   "era": "1889-1957",
   "sources": [
@@ -411,7 +383,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0041",
+  "id": "MW-0043",
   "type": "lamp",
   "name": "Maldon West east platform lamps",
   "pos": [
@@ -420,7 +392,7 @@
    47.92
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0041.dae",
+  "mesh": "meshes/mw-0043.dae",
   "status": "traced",
   "era": "1889-1957",
   "sources": [
@@ -438,7 +410,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0042",
+  "id": "MW-0044",
   "type": "planting",
   "name": "Maldon West west platform hanging baskets",
   "pos": [
@@ -447,7 +419,7 @@
    50.57
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0042.dae",
+  "mesh": "meshes/mw-0044.dae",
   "status": "hypothesis",
   "era": "1889-1939",
   "sources": [
@@ -465,7 +437,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0043",
+  "id": "MW-0045",
   "type": "planting",
   "name": "Maldon West east platform hanging baskets",
   "pos": [
@@ -474,7 +446,7 @@
    50.57
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0043.dae",
+  "mesh": "meshes/mw-0045.dae",
   "status": "hypothesis",
   "era": "1889-1939",
   "sources": [
@@ -492,7 +464,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0044",
+  "id": "MW-0046",
   "type": "sign",
   "name": "MALDON WEST nameboards",
   "pos": [
@@ -501,7 +473,7 @@
    47.92
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0044.dae",
+  "mesh": "meshes/mw-0046.dae",
   "status": "hypothesis",
   "era": "1889-1957",
   "sources": [
@@ -520,16 +492,16 @@
   "corrections": []
  },
  {
-  "id": "MW-0045",
+  "id": "MW-0047",
   "type": "furniture",
   "name": "Platform benches",
   "pos": [
-   244.68,
-   169.84,
+   250.76,
+   143.05,
    47.92
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0045.dae",
+  "mesh": "meshes/mw-0047.dae",
   "status": "hypothesis",
   "era": "1889-1957",
   "sources": [
@@ -538,16 +510,16 @@
   "confidence": "DRESSING: wooden benches, positions invented",
   "parent": null,
   "bbox_m": [
-   21.3,
-   60.7,
+   11.4,
+   6.5,
    0.9
   ],
-  "tris": 192,
+  "tris": 96,
   "notes": "Two benches per platform.",
   "corrections": []
  },
  {
-  "id": "MW-0046",
+  "id": "MW-0048",
   "type": "furniture",
   "name": "Milk churns and luggage trolley",
   "pos": [
@@ -556,7 +528,7 @@
    47.92
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0046.dae",
+  "mesh": "meshes/mw-0048.dae",
   "status": "hypothesis",
   "era": "1889-1957",
   "sources": [
@@ -574,7 +546,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0047",
+  "id": "MW-0049",
   "type": "fence",
   "name": "White post-and-rail fence along the cutting tops (NW tile)",
   "pos": [
@@ -583,7 +555,7 @@
    56.79
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0047.dae",
+  "mesh": "meshes/mw-0049.dae",
   "status": "hypothesis",
   "era": "1889-1957",
   "sources": [
