@@ -282,8 +282,8 @@
   "type": "track",
   "name": "Maldon West station west road (NE tile)",
   "pos": [
-   7.29,
-   82.18,
+   7.26,
+   83.05,
    46.74
   ],
   "heading_deg": 0,
@@ -298,10 +298,10 @@
   "parent": null,
   "bbox_m": [
    22.2,
-   74.1,
+   75.9,
    0.4
   ],
-  "tris": 1978,
+  "tris": 2030,
   "notes": "Two tracks through the tunnel (3.27 m centres) and the platforms (flaring to 4.6 m) and on north to Maldon East. South of the tunnel mouth the east track curves away as the main line and the west track runs on as the yard siding. After the LNER singled the line (1923-24) the roads merged north of the platforms (build with MW_ERA=later). The yard sidings are separate.",
   "corrections": []
  },
@@ -310,8 +310,8 @@
   "type": "track",
   "name": "Maldon West station east road (NE tile)",
   "pos": [
-   8.75,
-   89.92,
+   8.86,
+   89.98,
    46.74
   ],
   "heading_deg": 0,
@@ -325,8 +325,8 @@
   "confidence": "line from the 1890s map (about 1-2 m); two tracks through the tunnel and the station (Jon, from the 1960s photograph and the map: two sets of rails 3.3 m apart at the mouth), double on to Maldon East at the peak (ECC survey)",
   "parent": null,
   "bbox_m": [
-   25.7,
-   88.2,
+   25.4,
+   88.3,
    0.4
   ],
   "tris": 2362,
