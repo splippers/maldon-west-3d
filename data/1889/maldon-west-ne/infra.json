@@ -59,8 +59,8 @@
   "type": "building",
   "name": "Maldon West glazed companionway on the ledge above the north arch",
   "pos": [
-   3.11,
-   109.3,
+   3.08,
+   109.29,
    52.4
   ],
   "heading_deg": 0,
@@ -74,11 +74,11 @@
   "confidence": "run from the stair footprints; width, level, set-back, overhang and glazing inferred (ledge: Jon, from the pre-1938 and 1957 photographs)",
   "parent": "MW-0008",
   "bbox_m": [
-   13.4,
+   13.5,
    5.4,
-   4.3
+   4.4
   ],
-  "tris": 264,
+  "tris": 320,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); A narrow glazed walkway resting on a ledge cut back into the structure above the tunnel arch, oversailing it slightly for a little more room, with no timber supports (Jon). Shallow lean-to roof against the upper wall; a stair joins each end. Gone by 1957.",
   "corrections": []
  },
