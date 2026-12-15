@@ -45,6 +45,12 @@ button.on{background:var(--accent);color:#1b1608;border-color:var(--accent)}
 #help{left:50%;top:50%;transform:translate(-50%,-50%);width:min(34rem,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;display:none;z-index:7}
 #help h2{margin:0 0 6px;font-size:1.05rem;color:var(--accent)}
 #help table{border-collapse:collapse;font-size:.85rem;width:100%}#help td{padding:2px 8px 2px 0;vertical-align:top}#help td:first-child{white-space:nowrap;color:var(--accent)}
+#spawn{left:50%;top:50%;transform:translate(-50%,-50%);width:min(30rem,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;display:none;z-index:7}
+#spawn h2{margin:0 0 4px;font-size:1.05rem;color:var(--accent)}
+#spawn .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+#spawn .grid button{text-align:left;padding:8px 10px}
+#spawn .grid small{display:block;color:var(--dim);font-size:.72rem}
+#jump{position:fixed;right:24px;bottom:90px;width:76px;height:76px;border-radius:50%;display:none;z-index:4;font-size:.9rem;background:rgba(217,164,65,.6);color:#1b1608;border:2px solid rgba(236,231,216,.5)}
 #toast{left:50%;top:14px;transform:translateX(-50%);display:none;z-index:8;font-size:.85rem}
 #joy{position:fixed;left:24px;bottom:70px;width:120px;height:120px;border-radius:50%;border:2px solid rgba(236,231,216,.35);display:none;pointer-events:none}
 #joy i{position:absolute;left:40px;top:40px;width:40px;height:40px;border-radius:50%;background:rgba(217,164,65,.55)}
@@ -67,9 +73,15 @@ button.on{background:var(--accent);color:#1b1608;border-color:var(--accent)}
     <div class="lab">Explore</div>
     <div class="row">
       <button id="walk" title="Walk the station at eye height (E)">&#128694; Walk</button>
+      <button id="spbtn" title="Choose where to start walking (P)">&#128205; Spawn point</button>
       <button id="tourbtn" title="Guided tour with notes on the evidence">&#128214; Guided tour</button>
       <button id="fly" title="Automatic fly-through">&#9654; Fly-through</button>
     </div>
+    <div class="lab">Sky and light</div>
+    <div class="row"><button class="skyp" data-h="8">Morning</button><button class="skyp" data-h="13">Noon</button><button class="skyp" data-h="17.5">Evening</button><button id="skynow">Right now</button></div>
+    <div class="row" style="align-items:center"><span id="skyt" style="font-size:.8rem;color:var(--dim);min-width:11.5rem"></span></div>
+    <input id="skyh" type="range" min="0" max="24" step="0.25" value="13" aria-label="Time of day" style="width:100%">
+    <div class="row" style="align-items:center"><span style="font-size:.8rem;color:var(--dim)">Cloud</span><input id="skyc" type="range" min="0" max="1" step="0.05" value="0.45" aria-label="Cloud cover" style="flex:1"></div>
     <div class="lab">Help us get it right</div>
     <div class="row">
       <button id="pin" title="Click a spot on the model and tell us what is wrong (I)">&#128161; Pin an idea</button>
@@ -90,6 +102,8 @@ button.on{background:var(--accent);color:#1b1608;border-color:var(--accent)}
 <div id="pinmode" class="panel">Click a spot on the model to pin your idea &middot; Esc to cancel</div>
 <div id="toast" class="panel"></div>
 <div id="joy"><i></i></div>
+<button id="jump" aria-label="Jump">Jump</button>
+<div id="spawn" class="panel" role="dialog" aria-label="Choose a spawn point"><h2>Where do you want to start?</h2><div class="note" style="font-size:.8rem;color:var(--dim)">Pick a place, or close this and click the plan map to drop in anywhere. Press P any time to come back.</div><div class="grid" id="spgrid"></div><div class="row"><button id="spclose">Cancel</button></div></div>
 
 <div id="ideas" class="panel" role="dialog" aria-label="Suggest an improvement">
   <h2>Tell us what to improve</h2>
@@ -115,6 +129,9 @@ button.on{background:var(--accent);color:#1b1608;border-color:var(--accent)}
   <table>
     <tr><td>Drag</td><td>Look around (orbit). Scroll or pinch to zoom, right-drag or two fingers to move.</td></tr>
     <tr><td>E or Walk</td><td>Walk at eye height. W A S D or arrow keys to move, Shift to run, drag to look. Phones: left thumb moves, right thumb looks.</td></tr>
+    <tr><td>Sky</td><td>Time of day and cloud sliders in the panel move the sun to where it really was over Maldon at that hour, today's date.</td></tr>
+    <tr><td>Space</td><td>Jump (the Jump button on phones).</td></tr>
+    <tr><td>P or Spawn point</td><td>Choose where to start walking: platforms, walkway, tunnel, forecourt, yard and more.</td></tr>
     <tr><td>Click a thing</td><td>Shows what it is and how well it is evidenced.</td></tr>
     <tr><td>I or Pin an idea</td><td>Click a spot, say what is wrong, and send it to us on GitHub.</td></tr>
     <tr><td>Map</td><td>Click the plan map to jump to that spot.</td></tr>
@@ -151,9 +168,68 @@ const TOUR=[
  ['On the platforms','Platform buildings and canopies are traced from the map; heights and details are partly inferred. Tell us what you remember.','mid','Footprints traced; details inferred',[254.2,381.7,29.4],[248,406,29.2]]];
 const R=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.setSize(innerWidth,innerHeight);
 const S=new THREE.Scene();S.background=new THREE.Color(0xb9ccdc);S.fog=new THREE.Fog(0xb9ccdc,260,1100);
-S.add(new THREE.HemisphereLight(0xffffff,0x667755,1.0));const sun=new THREE.DirectionalLight(0xfff2d8,.9);sun.position.set(-200,-300,500);S.add(sun);
+const hemi=new THREE.HemisphereLight(0xffffff,0x667755,1.0);S.add(hemi);const sun=new THREE.DirectionalLight(0xfff2d8,.9);sun.position.set(-200,-300,500);S.add(sun);
 const cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,3000);cam.up.set(0,0,1);cam.position.set(322,300,72);
 const ctl=new THREE.OrbitControls(cam,R.domElement);ctl.target.set(262,345,30);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.maxPolarAngle=Math.PI*.97;ctl.minDistance=.5;ctl.maxDistance=900;ctl.screenSpacePanning=true;
+// ---- sky: procedural sky dome, real solar position for Maldon (51.73 N, 0.74 E), layered clouds ----
+const LAT=51.73*Math.PI/180,LON=.74,skyDay=new Date();let skyHour=13,skyCover=.45,sunDir=new THREE.Vector3(0,0,1);
+const skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,depthTest:false,fog:false,
+ uniforms:{sunDir:{value:new THREE.Vector3(0,0,1)},time:{value:0},cover:{value:.45}},
+ vertexShader:'varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`precision highp float;varying vec3 vD;uniform vec3 sunDir;uniform float time,cover;
+ float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+ float nz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+ float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<6;i++){v+=a*nz(p);p=p*2.03+vec2(17.1,9.7);a*=.5;}return v;}
+ void main(){
+  vec3 d=normalize(vD);vec3 s=normalize(sunDir);float el=d.z,sh=s.z;
+  float day=smoothstep(-.12,.3,sh);
+  vec3 zen=mix(vec3(.01,.015,.05),vec3(.14,.33,.72),day),hor=mix(vec3(.03,.04,.08),vec3(.70,.80,.90),day);
+  float dusk=exp(-pow((sh-.03)*6.5,2.)),toS=max(dot(d,s),0.);
+  vec3 col=mix(hor,zen,pow(clamp(el,0.,1.),.42));
+  vec3 dc=vec3(1.,.5,.22);
+  col=mix(col,dc*.95,dusk*pow(toS,2.5)*.75*(1.-clamp(el,0.,1.)*.6));
+  col+=dc*dusk*.22*(1.-clamp(el,0.,1.));
+  float up=smoothstep(-.06,.02,sh);
+  col+=vec3(1.,.88,.65)*(pow(toS,14.)*.22+pow(toS,220.)*.6)*up;
+  col+=vec3(1.,.97,.9)*smoothstep(.99982,.99994,toS)*7.*up;
+  if(el>0.){
+   vec2 uv=d.xy/(el+.14);vec2 q=uv*.5+vec2(time*.0035,time*.0012);
+   float n=fbm(q);float thr=mix(.80,.36,cover);
+   float dens=smoothstep(thr,thr+.22,n+ .12*fbm(q*3.1));
+   float n2=fbm(q+s.xy*.045);
+   float lit=clamp(.62+(n-n2)*3.4,.22,1.15);
+   vec3 lc=mix(vec3(.50,.54,.62),vec3(1.,.99,.96),lit);
+   lc=mix(lc,lc*vec3(1.,.72,.5),dusk*.8);
+   lc*=mix(.07,1.,day);
+   lc+=vec3(1.,.9,.7)*pow(toS,5.)*(1.-dens)*.35*up;
+   float hf=smoothstep(0.,.14,el);
+   col=mix(col,lc,dens*hf*.96);
+   vec2 q2=uv*vec2(.22,.9)+vec2(time*.002,5.);
+   float ci=smoothstep(.45,.9,fbm(q2))*.30*(1.-cover*.5)*smoothstep(0.,.25,el);
+   col=mix(col,mix(vec3(.75,.8,.9),vec3(1.),day)*mix(.1,1.,day),ci);
+  }
+  col=1.-exp(-col*1.25);col=pow(col,vec3(.92));
+  gl_FragColor=vec4(col,1.);}`});
+const skyGeo=new THREE.SphereGeometry(2400,48,24);skyGeo.rotateX(Math.PI/2);
+const sky=new THREE.Mesh(skyGeo,skyMat);sky.renderOrder=-1000;sky.frustumCulled=false;S.add(sky);
+function lastSun(y,m){const d=new Date(Date.UTC(y,m+1,0));return d.getUTCDate()-d.getUTCDay();}
+function ukOffset(){const y=skyDay.getFullYear(),m=skyDay.getMonth(),d=skyDay.getDate(),n=m*100+d;return (n>=200+lastSun(y,2)&&n<900+lastSun(y,9))?1:0;}
+function applySky(){
+  const y=skyDay.getFullYear(),m=skyDay.getMonth(),d=skyDay.getDate(),N=Math.floor((Date.UTC(y,m,d)-Date.UTC(y,0,0))/864e5);
+  const B=2*Math.PI*(N-81)/364,eot=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B);
+  const solarT=skyHour-ukOffset()+LON/15+eot/60,H=(solarT-12)*15*Math.PI/180,dec=23.44*Math.PI/180*Math.sin(2*Math.PI*(284+N)/365);
+  const sx=-Math.cos(dec)*Math.sin(H),sy=Math.sin(dec)*Math.cos(LAT)-Math.cos(dec)*Math.cos(H)*Math.sin(LAT),sz=Math.sin(dec)*Math.sin(LAT)+Math.cos(dec)*Math.cos(H)*Math.cos(LAT);
+  sunDir.set(sx,sy,sz).normalize();skyMat.uniforms.sunDir.value.copy(sunDir);skyMat.uniforms.cover.value=skyCover;
+  const day=THREE.MathUtils.smoothstep(sz,-.12,.3),up=THREE.MathUtils.smoothstep(sz,-.04,.25);
+  sun.position.copy(sunDir).multiplyScalar(1000);sun.intensity=.08+1.0*up*(1-.55*skyCover);sun.color.setRGB(1,.78+.2*up,.6+.35*up);
+  hemi.intensity=.18+.85*day;
+  const fc=new THREE.Color().setRGB(.03+.67*day,.04+.76*day,.08+.82*day);S.fog.color.copy(fc);S.background=fc;
+  const hh=Math.floor(skyHour),mm=Math.round((skyHour-hh)*60);
+  $('skyt').textContent=String(hh).padStart(2,'0')+':'+String(mm%60).padStart(2,'0')+' '+(ukOffset()?'BST':'GMT')+' · '+skyDay.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' · sun '+(sz>0?Math.round(Math.asin(sz)*180/Math.PI)+'° up':'below horizon');
+  $('skyh').value=skyHour;}
+$('skyh').oninput=e=>{skyHour=+e.target.value;applySky();};$('skyc').oninput=e=>{skyCover=+e.target.value;applySky();};
+document.querySelectorAll('.skyp').forEach(b=>b.onclick=()=>{skyHour=+b.dataset.h;applySky();});
+$('skynow').onclick=()=>{const n=new Date();skyHour=Math.round((n.getHours()+n.getMinutes()/60)*4)/4;applySky();};
 addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();});
 let world=null,flyOn=false,flyT=0,PATH=null,fly=null,walkOn=false,pinMode=false,tourI=-1,tourPlay=false,tourTimer=null;
 let HM=new Map(),terr=[],solids=[],objs=[];
@@ -194,16 +270,34 @@ function surfaceAt(x,y,zTop){let best=hmAt(x,y);if(best>zTop)best=-1e9;
     const h=RC.intersectObject(s.o,true);if(h.length&&h[0].point.z>best)best=h[0].point.z;}
   return best;}
 // ---- walking ----
-let yaw=Math.PI,pitch=-.05,fz=0;const keys={};let joy={x:0,y:0};
+let yaw=Math.PI,pitch=-.05,fz=0,vz=0,air=false;const keys={};let joy={x:0,y:0};
 function lookFromYawPitch(){const cp=Math.cos(pitch);const d=new THREE.Vector3(cp*Math.sin(yaw),cp*Math.cos(yaw),Math.sin(pitch));cam.lookAt(cam.position.clone().add(d));}
+const SPAWNS=[
+ ['West platform','Down the platform by the canopy',[238.4,421,30.6,Math.PI]],
+ ['East platform','The wide platform by the stairs',[250.6,420,30.6,Math.PI]],
+ ['Between the stairs','Where the two stairways meet the platform',[254.2,384,30.6,Math.PI]],
+ ['Covered walkway','Over the north arch',[258.5,369.5,37,Math.PI]],
+ ['In the tunnel','On the track, facing north',[262,330,29.6,0]],
+ ['Booking office forecourt','Gravel in front of the office',[260,345,45,0]],
+ ['Spital Road','On the road above the tunnel',[270,330,45,0]],
+ ['Goods yard','South of the tunnel',[285,285,40,Math.PI*.5]],
+ ['Beside the signal box','Outside the south portal',[281,296,40,0]],
+ ['Far end of the platforms','Where the line runs out',[228,486,31,0]]];
+function spawnAt(a){ // a = [x,y,zTop,yaw]
+  if(!walkOn){setWalk(true,a);return;}
+  let sf=surfaceAt(a[0],a[1],a[2]);if(sf<-1e8)sf=hmAt(a[0],a[1]);fz=sf;vz=0;air=false;cam.position.set(a[0],a[1],fz+1.7);yaw=a[3];pitch=-.03;lookFromYawPitch();}
 function setWalk(on,at){
   if(on===walkOn)return;walkOn=on;$('walk').classList.toggle('on',on);stopFly();
   if(on){ctl.enabled=false;
-    const p=at||[254.2,384,0];fz=surfaceAt(p[0],p[1],p[2]||60)+.0;if(!at)fz=surfaceAt(p[0],p[1],45);
-    cam.position.set(p[0],p[1],fz+1.7);if(at&&at.yaw!==undefined)yaw=at.yaw;else yaw=Math.PI;pitch=-.03;lookFromYawPitch();
-    $('joy').style.display=matchMedia('(pointer:coarse)').matches?'block':'none';toast('Walking: W A S D, drag to look, E to stop');}
-  else{ctl.enabled=true;const d=new THREE.Vector3();cam.getWorldDirection(d);ctl.target.copy(cam.position).addScaledVector(d,25);$('joy').style.display='none';}
+    const p=at||SPAWNS[2][2];let sf=surfaceAt(p[0],p[1],p[2]);if(sf<-1e8)sf=hmAt(p[0],p[1]);fz=sf;vz=0;air=false;
+    cam.position.set(p[0],p[1],fz+1.7);yaw=p[3]===undefined?Math.PI:p[3];pitch=-.03;lookFromYawPitch();
+    const co=matchMedia('(pointer:coarse)').matches;$('joy').style.display=co?'block':'none';$('jump').style.display=co?'block':'none';toast('Walking: W A S D, Space to jump, P to choose a spawn point, E to stop');}
+  else{ctl.enabled=true;const d=new THREE.Vector3();cam.getWorldDirection(d);ctl.target.copy(cam.position).addScaledVector(d,25);$('joy').style.display='none';$('jump').style.display='none';}
 }
+function jump(){if(walkOn&&!air){air=true;vz=4.3;}}
+function showSpawn(on){$('spawn').style.display=on?'block':'none';}
+for(const sp of SPAWNS){const b=document.createElement('button');b.innerHTML=esc(sp[0])+'<small>'+esc(sp[1])+'</small>';b.onclick=()=>{showSpawn(false);tourEnd();spawnAt(sp[2]);};$('spgrid').appendChild(b);}
+$('spbtn').onclick=()=>showSpawn(true);$('spclose').onclick=()=>showSpawn(false);$('jump').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();jump();});
 function stepWalk(dt){
   let mx=(keys.d||keys.ArrowRight?1:0)-(keys.a||keys.ArrowLeft?1:0)+joy.x,my=(keys.w||keys.ArrowUp?1:0)-(keys.s||keys.ArrowDown?1:0)+joy.y;
   const mag=Math.hypot(mx,my);if(mag>1){mx/=mag;my/=mag;}
@@ -212,14 +306,16 @@ function stepWalk(dt){
     for(const [dx,dy] of [[(fxv*my+rx*mx)*sp,(fyv*my+ry*mx)*sp],[(fxv*my+rx*mx)*sp,0],[0,(fyv*my+ry*mx)*sp]]){
       const nx=cam.position.x+dx,ny=cam.position.y+dy;if(dx===0&&dy===0)continue;
       const s=surfaceAt(nx,ny,fz+1.6);if(s-fz<=.6){cam.position.x=nx;cam.position.y=ny;break;}}}
-  const s=surfaceAt(cam.position.x,cam.position.y,fz+1.6);
-  if(s<fz-.02)fz=Math.max(s,fz-9*dt);else fz+=(s-fz)*Math.min(1,18*dt);
+  let s=surfaceAt(cam.position.x,cam.position.y,air?fz+.35:fz+1.6);if(s<-1e8)s=hmAt(cam.position.x,cam.position.y);
+  if(air){vz-=9.8*dt;fz+=vz*dt;if(vz<=0&&fz<=s){fz=s;air=false;vz=0;}}
+  else if(s<fz-.3){air=true;vz=0;}
+  else if(s<fz-.02)fz=Math.max(s,fz-9*dt);else fz+=(s-fz)*Math.min(1,18*dt);
   cam.position.z=fz+1.7;lookFromYawPitch();
 }
 addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT')return;
   const k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=true;if(e.key==='Shift')keys.Shift=true;
-  if(k==='e')setWalk(!walkOn);else if(k==='i')startPin();else if(k==='h')showHelp(true);else if(k==='m')$('mini').style.display=$('mini').style.display==='none'?'':'none';
-  else if(e.key==='Escape'){cancelPin();$('ideas').style.display='none';showHelp(false);hideEv();}
+  if(k==='e'){if(!walkOn&&!e.repeat)showSpawn(true);else setWalk(false);}else if(k==='p')showSpawn(true);else if(e.key===' '&&walkOn&&!e.repeat)jump();else if(k==='i')startPin();else if(k==='h')showHelp(true);else if(k==='m')$('mini').style.display=$('mini').style.display==='none'?'':'none';
+  else if(e.key==='Escape'){showSpawn(false);cancelPin();$('ideas').style.display='none';showHelp(false);hideEv();}
   else if(tourI>=0&&e.key==='ArrowRight'&&!walkOn)tourGo(tourI+1);else if(tourI>=0&&e.key==='ArrowLeft'&&!walkOn)tourGo(tourI-1);else if(tourI>=0&&e.key===' '){e.preventDefault();tourTogglePlay();}
   if(walkOn&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();});
 addEventListener('keyup',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=false;if(e.key==='Shift')keys.Shift=false;});
@@ -303,7 +399,7 @@ function tourTogglePlay(){tourPlay=!tourPlay;clearTimeout(tourTimer);if(tourPlay
 function tourPause(){if(tourI>=0&&tourPlay){tourPlay=false;clearTimeout(tourTimer);tourShow();}}
 function tourEnd(){tourI=-1;tourPlay=false;clearTimeout(tourTimer);$('cap').style.display='none';$('tourbtn').classList.remove('on');}
 $('tourbtn').onclick=()=>{if(tourI>=0){tourEnd();}else{tourPlay=true;tourGo(0);}};
-$('walk').onclick=()=>{tourEnd();setWalk(!walkOn);};
+$('walk').onclick=()=>{tourEnd();if(walkOn)setWalk(false);else showSpawn(true);};
 $('hide').onclick=()=>{const h=$('hud');h.classList.toggle('min');$('hide').innerHTML=h.classList.contains('min')?'+':'&minus;';};
 // ---- minimap ----
 const base=document.createElement('canvas');base.width=base.height=512;
@@ -319,11 +415,12 @@ function mapDraw(){const W=mm.width,SC=2.8,cx=cam.position.x,cy=cam.position.y;m
   const deg=(Math.round(a*180/Math.PI)+360)%360;$('hdg').textContent=['N','NE','E','SE','S','SW','W','NW'][Math.round(deg/45)%8]+' '+deg+'°';}
 mm.addEventListener('click',e=>{const r=mm.getBoundingClientRect(),SC=2.8,W=mm.width,px=(e.clientX-r.left)/r.width*W,py=(e.clientY-r.top)/r.height*W;
   const x=cam.position.x+(px-W/2)/SC,y=cam.position.y-(py-W/2)/SC;
-  if(walkOn){const s=surfaceAt(x,y,hmAt(x,y)+6);fz=s;cam.position.set(x,y,s+1.7);}
+  if(walkOn){let s=surfaceAt(x,y,hmAt(x,y)+6);if(s<-1e8)s=hmAt(x,y);fz=s;vz=0;air=false;cam.position.set(x,y,s+1.7);}
+  else if(!walkOn&&e.shiftKey){spawnAt([x,y,hmAt(x,y)+6,yaw]);}
   else{const s=hmAt(x,y);const dz=cam.position.z-ctl.target.z;ctl.target.set(x,y,s);cam.position.set(x,y-30,s+Math.max(25,dz+20));}});
 // ---- start ----
 $('lp').textContent='about 50 MB the first time';
-await loadWorld();drawPins();
+await loadWorld();drawPins();applySky();
 if(innerWidth<600)$('hud').classList.add('min');
 const hm=/#v=([-\d.,]+)/.exec(location.hash);if(hm){const v=hm[1].split(',').map(Number);if(v.length===6&&v.every(isFinite)){cam.position.set(v[0],v[1],v[2]);ctl.target.set(v[3],v[4],v[5]);}}
 else if(!localStorage.getItem('mwseen')){showHelp(true);try{localStorage.setItem('mwseen','1');}catch(e){}}
@@ -335,6 +432,7 @@ let last=performance.now(),mt=0;
     cam.lookAt(a[3]+(b[3]-a[3])*f,a[4]+(b[4]-a[4])*f,a[5]+(b[5]-a[5])*f);}
   else if(walkOn){stepWalk(dt);}
   else{ctl.update();}
+  sky.position.copy(cam.position);skyMat.uniforms.time.value=now/1000;
   R.render(S,cam);
   if((mt+=dt)>.1){mt=0;mapDraw();}})(last);
 })();
