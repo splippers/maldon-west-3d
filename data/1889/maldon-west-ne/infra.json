@@ -31,7 +31,7 @@
   "type": "station",
   "name": "Maldon West booking office (road level)",
   "pos": [
-   8.17,
+   6.71,
    95.28,
    49.62
   ],
@@ -46,11 +46,11 @@
   "confidence": "footprint measured; height, roof and chimney inferred",
   "parent": null,
   "bbox_m": [
-   20.8,
+   23.7,
    27.3,
    14.6
   ],
-  "tris": 2662,
+  "tris": 2748,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); cottage-style block over the north portal modelled from the 1910 photograph: steep slate roof, two chimney stacks, half-timbered porch gable, bay window. The porch is on the platform side, linking the two stairwells (Jon); the bay window is on the road side (guessed); heights are inferred.",
   "corrections": []
  },
@@ -76,7 +76,7 @@
   "bbox_m": [
    14.4,
    6.3,
-   4.4
+   4.0
   ],
   "tris": 416,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); A narrow glazed walkway resting on a ledge cut back into the structure above the tunnel arch, oversailing it slightly for a little more room, with no timber supports (Jon). Shallow lean-to roof against the upper wall; a stair joins each end. Gone by 1957.",
