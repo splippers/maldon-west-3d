@@ -31,8 +31,8 @@
   "type": "station",
   "name": "Maldon West booking office (road level)",
   "pos": [
-   4.74,
-   95.28,
+   6.28,
+   97.17,
    49.76
   ],
   "heading_deg": 0,
@@ -46,11 +46,11 @@
   "confidence": "footprint measured; height, roof and chimney inferred",
   "parent": null,
   "bbox_m": [
-   19.8,
-   27.3,
-   12.4
+   18.5,
+   23.5,
+   11.4
   ],
-  "tris": 3922,
+  "tris": 4064,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); cottage-style block over the north portal modelled from the 1910 photograph: steep slate roof, two chimney stacks, half-timbered porch gable, bay window. The porch is on the platform side, linking the two stairwells (Jon); the bay window is on the road side (guessed); heights are inferred.",
   "corrections": []
  },
@@ -59,8 +59,8 @@
   "type": "building",
   "name": "Maldon West glazed companionway on the ledge above the north arch",
   "pos": [
-   2.61,
-   109.14,
+   3.08,
+   109.32,
    53.7
   ],
   "heading_deg": 0,
@@ -74,11 +74,11 @@
   "confidence": "run from the stair footprints; width, level, set-back, overhang and glazing inferred (ledge: Jon, from the pre-1938 and 1957 photographs)",
   "parent": "MW-0008",
   "bbox_m": [
-   14.4,
-   6.3,
+   20.0,
+   7.8,
    3.4
   ],
-  "tris": 360,
+  "tris": 432,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); A narrow glazed walkway resting on a ledge cut back into the structure above the tunnel arch, oversailing it slightly for a little more room, with no timber supports (Jon). Shallow lean-to roof against the upper wall; a stair joins each end. Gone by 1957.",
   "corrections": []
  },
@@ -87,8 +87,8 @@
   "type": "stairs",
   "name": "Maldon West east covered stairway",
   "pos": [
-   9.78,
-   115.86,
+   9.1,
+   118.63,
    46.73
   ],
   "heading_deg": 0,
@@ -246,7 +246,7 @@
    117.7,
    9.6
   ],
-  "tris": 3040,
+  "tris": 3080,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); the Essex survey records a blue-brick wall on the east side of Spital Road above the south cutting; walls elsewhere are inferred from Jon's reading of the photographs, not measured.",
   "corrections": []
  },
