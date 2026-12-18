@@ -277,8 +277,8 @@
   "type": "road",
   "name": "Spital Road (nw tile)",
   "pos": [
-   246.26,
-   25.7,
+   246.29,
+   24.08,
    54.81
   ],
   "heading_deg": 0,
@@ -291,11 +291,11 @@
   "confidence": "line from the 25-inch map and the old road ridge in the LIDAR where mapped, else INFERRED; widths estimated",
   "parent": null,
   "bbox_m": [
-   24.3,
-   54.8,
-   0.5
+   24.4,
+   51.6,
+   0.6
   ],
-  "tris": 224,
+  "tris": 212,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); continuous and level over the deck.",
   "corrections": []
  },
