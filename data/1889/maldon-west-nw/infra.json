@@ -184,7 +184,7 @@
   "bbox_m": [
    5.4,
    5.4,
-   14.8
+   13.5
   ],
   "tris": 540,
   "notes": "Position beside the west stair head; 3.8 m square, eaves 3.6 m above the walkway floor; windows, courses and gable read from the photograph.",
@@ -277,9 +277,9 @@
   "type": "road",
   "name": "Spital Road (nw tile)",
   "pos": [
-   249.93,
-   26.33,
-   54.83
+   246.26,
+   25.7,
+   54.81
   ],
   "heading_deg": 0,
   "mesh": "meshes/mw-0026.dae",
@@ -291,11 +291,11 @@
   "confidence": "line from the 25-inch map and the old road ridge in the LIDAR where mapped, else INFERRED; widths estimated",
   "parent": null,
   "bbox_m": [
-   17.8,
+   24.3,
    54.8,
-   0.6
+   0.5
   ],
-  "tris": 200,
+  "tris": 224,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); continuous and level over the deck.",
   "corrections": []
  },

@@ -85,9 +85,9 @@
   "type": "road",
   "name": "Spital Road (sw tile)",
   "pos": [
-   156.6,
-   129.47,
-   47.68
+   151.17,
+   128.13,
+   47.7
   ],
   "heading_deg": 0,
   "mesh": "meshes/mw-0025.dae",
@@ -99,11 +99,11 @@
   "confidence": "line from the 25-inch map and the old road ridge in the LIDAR where mapped, else INFERRED; widths estimated",
   "parent": null,
   "bbox_m": [
-   178.6,
-   256.4,
-   7.2
+   175.8,
+   257.4,
+   7.1
   ],
-  "tris": 1244,
+  "tris": 1236,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); continuous and level over the deck.",
   "corrections": []
  },
@@ -112,8 +112,8 @@
   "type": "road",
   "name": "West Station Yard access road (sw tile)",
   "pos": [
-   225.02,
-   140.4,
+   222.64,
+   139.31,
    48.35
   ],
   "heading_deg": 0,
@@ -126,11 +126,11 @@
   "confidence": "line from the 25-inch map and the old road ridge in the LIDAR where mapped, else INFERRED; widths estimated",
   "parent": null,
   "bbox_m": [
-   42.7,
-   107.3,
+   47.6,
+   105.3,
    4.4
   ],
-  "tris": 472,
+  "tris": 468,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); continuous and level over the deck.",
   "corrections": []
  },
@@ -139,9 +139,9 @@
   "type": "building",
   "name": "Cottages 101-107 Spital Road (two pairs)",
   "pos": [
-   209.91,
-   218.11,
-   49.87
+   202.67,
+   217.72,
+   50.0
   ],
   "heading_deg": 0,
   "mesh": "meshes/mw-0029.dae",
@@ -153,9 +153,9 @@
   "confidence": "INVENTED positions along the road; form from Muse's evidence notes",
   "parent": null,
   "bbox_m": [
-   24.2,
-   33.0,
-   11.0
+   24.8,
+   32.9,
+   10.8
   ],
   "tris": 396,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); two semi-detached pairs, 5.2 m high, slate roof, rendered upper storey (tile-hung gables not modelled), blue-brick front walls.",
