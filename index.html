@@ -252,7 +252,7 @@ async function loadWorld(){
     const tex=tl.load(n+'/ground_1024.png');tex.anisotropy=4;const tm=new THREE.Mesh(g,new THREE.MeshLambertMaterial({map:tex,side:THREE.DoubleSide}));tm.userData.terrain=true;world.add(tm);terr.push(tm);
     const im=new Image();im.src=n+'/ground_1024.png';tileImgs.push({im,ox,oy});
     const inf=await (await fetch(n+'/infra.json')).json();total+=inf.length;
-    for(const r of inf){jobs.push(new Promise(res=>L.load(n+'/'+r.mesh,d=>{d.scene.rotation.set(0,0,0);const w=new THREE.Group();w.position.set(ox+r.pos[0],oy+r.pos[1],r.pos[2]-21);w.userData.rec=r;w.add(d.scene);world.add(w);objs.push(w);tick();res();},undefined,()=>{tick();res();})));}
+    for(const r of inf){jobs.push(new Promise(res=>L.load(n+'/'+r.mesh,d=>{d.scene.rotation.set(0,0,0);d.scene.traverse(o=>{if(o.isMesh&&o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{m.side=THREE.DoubleSide;});}});const w=new THREE.Group();w.position.set(ox+r.pos[0],oy+r.pos[1],r.pos[2]-21);w.userData.rec=r;w.add(d.scene);world.add(w);objs.push(w);tick();res();},undefined,()=>{tick();res();})));}
     tick();}
   await Promise.all(jobs);
   world.updateMatrixWorld(true);
@@ -298,6 +298,14 @@ function jump(){if(walkOn&&!air){air=true;vz=4.3;}}
 function showSpawn(on){$('spawn').style.display=on?'block':'none';}
 for(const sp of SPAWNS){const b=document.createElement('button');b.innerHTML=esc(sp[0])+'<small>'+esc(sp[1])+'</small>';b.onclick=()=>{showSpawn(false);tourEnd();spawnAt(sp[2]);};$('spgrid').appendChild(b);}
 $('spbtn').onclick=()=>showSpawn(true);$('spclose').onclick=()=>showSpawn(false);$('jump').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();jump();});
+const HRC=new THREE.Raycaster();
+function wallAhead(dx,dy,z){ // true if a wall (any solid) stands within body radius of the move direction, at knee and chest height above the step height
+  const L=Math.hypot(dx,dy);if(L<1e-6)return false;const dir=new THREE.Vector3(dx/L,dy/L,0);
+  const px=cam.position.x,py=cam.position.y;
+  for(const h of [.75,1.3]){HRC.set(new THREE.Vector3(px,py,z+h),dir);HRC.far=.42+L;
+    for(const s of solids){const b=s.b;if(px<b.min.x-1||px>b.max.x+1||py<b.min.y-1||py>b.max.y+1||z+h<b.min.z||z+h>b.max.z)continue;
+      if(HRC.intersectObject(s.o,true).length)return true;}}
+  return false;}
 function stepWalk(dt){
   let mx=(keys.d||keys.ArrowRight?1:0)-(keys.a||keys.ArrowLeft?1:0)+joy.x,my=(keys.w||keys.ArrowUp?1:0)-(keys.s||keys.ArrowDown?1:0)+joy.y;
   const mag=Math.hypot(mx,my);if(mag>1){mx/=mag;my/=mag;}
@@ -305,7 +313,7 @@ function stepWalk(dt){
     const fxv=Math.sin(yaw),fyv=Math.cos(yaw),rx=fyv,ry=-fxv;
     for(const [dx,dy] of [[(fxv*my+rx*mx)*sp,(fyv*my+ry*mx)*sp],[(fxv*my+rx*mx)*sp,0],[0,(fyv*my+ry*mx)*sp]]){
       const nx=cam.position.x+dx,ny=cam.position.y+dy;if(dx===0&&dy===0)continue;
-      const s=surfaceAt(nx,ny,fz+1.6);if(s-fz<=.6){cam.position.x=nx;cam.position.y=ny;break;}}}
+      if(wallAhead(dx,dy,fz))continue;const s=surfaceAt(nx,ny,fz+1.6);if(s-fz<=.6){cam.position.x=nx;cam.position.y=ny;break;}}}
   let s=surfaceAt(cam.position.x,cam.position.y,air?fz+.35:fz+1.6);if(s<-1e8)s=hmAt(cam.position.x,cam.position.y);
   if(air){vz-=9.8*dt;fz+=vz*dt;if(vz<=0&&fz<=s){fz=s;air=false;vz=0;}}
   else if(s<fz-.3){air=true;vz=0;}

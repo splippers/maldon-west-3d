@@ -167,8 +167,8 @@
   "type": "building",
   "name": "Maldon West brick tower",
   "pos": [
-   246.74,
-   104.66,
+   248.0,
+   104.97,
    47.52
   ],
   "heading_deg": 0,
@@ -186,7 +186,7 @@
    5.4,
    14.8
   ],
-  "tris": 480,
+  "tris": 540,
   "notes": "Position beside the west stair head; 3.8 m square, eaves 3.6 m above the walkway floor; windows, courses and gable read from the photograph.",
   "corrections": []
  },
@@ -360,8 +360,8 @@
   "type": "lamp",
   "name": "Maldon West west platform lamps",
   "pos": [
-   233.95,
-   173.72,
+   231.36,
+   192.0,
    47.92
   ],
   "heading_deg": 0,
@@ -374,11 +374,11 @@
   "confidence": "inferred",
   "parent": "MW-0001",
   "bbox_m": [
-   22.4,
-   106.1,
+   17.6,
+   72.4,
    3.6
   ],
-  "tris": 168,
+  "tris": 120,
   "notes": "Platform lamps every 18 m (guessed spacing and type).",
   "corrections": []
  },
@@ -387,8 +387,8 @@
   "type": "lamp",
   "name": "Maldon West east platform lamps",
   "pos": [
-   251.13,
-   167.92,
+   247.45,
+   192.0,
    47.92
   ],
   "heading_deg": 0,
@@ -401,11 +401,11 @@
   "confidence": "inferred",
   "parent": "MW-0002",
   "bbox_m": [
-   28.0,
-   104.8,
+   22.3,
+   72.4,
    3.6
   ],
-  "tris": 168,
+  "tris": 120,
   "notes": "Platform lamps every 18 m (guessed spacing and type).",
   "corrections": []
  },
@@ -468,8 +468,8 @@
   "type": "sign",
   "name": "MALDON WEST nameboards",
   "pos": [
-   243.15,
-   173.77,
+   238.08,
+   194.0,
    47.92
   ],
   "heading_deg": 0,
@@ -483,11 +483,11 @@
   "confidence": "DRESSING: three boards per platform, facing the track; lettering style and spacing guessed",
   "parent": null,
   "bbox_m": [
-   45.3,
-   86.1,
+   23.5,
+   38.9,
    1.8
   ],
-  "tris": 156,
+  "tris": 112,
   "notes": "Navy boards with white lettering and border on white posts. The real GER board style is not yet checked against a photograph.",
   "corrections": []
  },
