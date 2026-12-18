@@ -77,6 +77,9 @@ button.on{background:var(--accent);color:#1b1608;border-color:var(--accent)}
       <button id="tourbtn" title="Guided tour with notes on the evidence">&#128214; Guided tour</button>
       <button id="fly" title="Automatic fly-through">&#9654; Fly-through</button>
     </div>
+    <div class="lab">Then and now</div>
+    <div class="row" style="align-items:center"><span style="font-size:.8rem;color:var(--dim)">1889</span><input id="tn" type="range" min="0" max="1" step="0.01" value="0" aria-label="1889 to today" style="flex:1"><span style="font-size:.8rem;color:var(--dim)">Today</span></div>
+    <div class="row"><span id="tnt" style="font-size:.78rem;color:var(--dim)">Slide right to see the site as the laser survey sees it now: the roundabout, the bushes and trees. The station is gone.</span></div>
     <div class="lab">Sky and light</div>
     <div class="row"><button class="skyp" data-h="8">Morning</button><button class="skyp" data-h="13">Noon</button><button class="skyp" data-h="17.5">Evening</button><button id="skynow">Right now</button></div>
     <div class="row" style="align-items:center"><span id="skyt" style="font-size:.8rem;color:var(--dim);min-width:11.5rem"></span></div>
@@ -232,7 +235,7 @@ document.querySelectorAll('.skyp').forEach(b=>b.onclick=()=>{skyHour=+b.dataset.
 $('skynow').onclick=()=>{const n=new Date();skyHour=Math.round((n.getHours()+n.getMinutes()/60)*4)/4;applySky();};
 addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();});
 let world=null,flyOn=false,flyT=0,PATH=null,fly=null,walkOn=false,pinMode=false,tourI=-1,tourPlay=false,tourTimer=null;
-let HM=new Map(),terr=[],solids=[],objs=[];
+let HM=new Map(),HM0=new Map(),HMm=new Map(),terr=[],solids=[],objs=[],morphs=[],tNow=0;
 const L=new THREE.ColladaLoader(),tl=new THREE.TextureLoader();
 const tileImgs=[];
 let total=0,done=0;const tick=()=>{done++;$('bar').style.width=Math.min(100,done/Math.max(total,1)*100)+'%';};
@@ -242,7 +245,10 @@ async function loadWorld(){
   const B='data/1889/';const man=await (await fetch(B+'MANIFEST.json')).json();
   const jobs=[];total=man.length*2;
   for(const e of man){const ox=256*e.i,oy=256*e.j;const buf=new Float32Array(await (await fetch(B+e.tile+'/terrain.r32')).arrayBuffer());
-    for(let i=0;i<256;i++)for(let j=0;j<256;j++)HM.set((ox+j)+','+(oy+255-i),buf[i*256+j]);tick();}
+    for(let i=0;i<256;i++)for(let j=0;j<256;j++)HM.set((ox+j)+','+(oy+255-i),buf[i*256+j]);
+    try{const bm=new Float32Array(await (await fetch('data/modern/'+e.tile+'/terrain.r32')).arrayBuffer());if(bm.length===65536)for(let i=0;i<256;i++)for(let j=0;j<256;j++)HMm.set((ox+j)+','+(oy+255-i),bm[i*256+j]);}catch(_){}
+    tick();}
+  HM0=new Map(HM);
   const hz=(X,Y,fx,fy)=>{let v=HM.get(X+','+Y);if(v!==undefined)return v;v=HM.get(fx+','+fy);return v===undefined?0:v};
   for(const e of man){const n=B+e.tile,ox=256*e.i,oy=256*e.j;
     const NV=257,pos=new Float32Array(NV*NV*3),uv=new Float32Array(NV*NV*2),idx=[];
@@ -250,6 +256,8 @@ async function loadWorld(){
     for(let r=0;r<NV-1;r++)for(let c=0;c<NV-1;c++){const a=r*NV+c,b=a+1,d=a+NV,f=d+1;idx.push(a,d,b,b,d,f);}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
     const tex=tl.load(n+'/ground_1024.png');tex.anisotropy=4;const tm=new THREE.Mesh(g,new THREE.MeshLambertMaterial({map:tex,side:THREE.DoubleSide}));tm.userData.terrain=true;world.add(tm);terr.push(tm);
+    if(HMm.size){const base=new Float32Array(NV*NV),mod=new Float32Array(NV*NV);for(let r=0;r<NV;r++)for(let c=0;c<NV;c++){const X=ox+c,Y=oy+255-r,k=r*NV+c;base[k]=pos[k*3+2];const fx=Math.min(ox+255,X),fy=Math.max(oy,Math.min(oy+255,Y));let v=HMm.get(X+','+Y);if(v===undefined)v=HMm.get(fx+','+fy);mod[k]=v===undefined?base[k]:v;}
+      const t2=tl.load('data/modern/'+e.tile+'/ground_1024.png');t2.anisotropy=4;const m2=new THREE.Mesh(g,new THREE.MeshLambertMaterial({map:t2,side:THREE.DoubleSide,transparent:true,opacity:0,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));m2.visible=false;m2.renderOrder=1;world.add(m2);morphs.push({g,base,mod,m2});}
     const im=new Image();im.src=n+'/ground_1024.png';tileImgs.push({im,ox,oy});
     const inf=await (await fetch(n+'/infra.json')).json();total+=inf.length;
     for(const r of inf){jobs.push(new Promise(res=>L.load(n+'/'+r.mesh,d=>{d.scene.rotation.set(0,0,0);d.scene.traverse(o=>{if(o.isMesh&&o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{m.side=THREE.DoubleSide;});}});const w=new THREE.Group();w.position.set(ox+r.pos[0],oy+r.pos[1],r.pos[2]-21);w.userData.rec=r;w.add(d.scene);world.add(w);objs.push(w);tick();res();},undefined,()=>{tick();res();})));}
@@ -261,12 +269,18 @@ async function loadWorld(){
   drawBase();
 }
 // ---- ground queries for walking ----
+let tnQ=false;
+function applyThen(t){tNow=t;if(tnQ)return;tnQ=true;requestAnimationFrame(()=>{tnQ=false;const t=tNow;
+  for(const m of morphs){const a=m.g.attributes.position.array,n=m.base.length;for(let k=0;k<n;k++)a[k*3+2]=m.base[k]+(m.mod[k]-m.base[k])*t;m.g.attributes.position.needsUpdate=true;m.g.computeVertexNormals();m.g.computeBoundingSphere();m.g.computeBoundingBox();m.m2.material.opacity=Math.min(1,t*1.6);m.m2.visible=t>.02;}
+  for(const [k,v] of HM0){const w=HMm.get(k);HM.set(k,w===undefined?v:v+(w-v)*t);}
+  const show=t<.5;for(const w of objs)w.visible=show;
+  const e=$('tnt');if(e)e.textContent=t<.02?'1889: the reconstruction.':t>.98?'Today, from the laser survey: the roundabout, the bushes and trees. The station is gone.':'Blending 1889 into today.';});}
 function hmAt(x,y){const fx=x-.5,fy=y-.5,x0=Math.floor(fx),y0=Math.floor(fy),tx=fx-x0,ty=fy-y0;const g=(a,b)=>{const v=HM.get(a+','+b);return v===undefined?0:v};
   return (g(x0,y0)*(1-tx)+g(x0+1,y0)*tx)*(1-ty)+(g(x0,y0+1)*(1-tx)+g(x0+1,y0+1)*tx)*ty;}
 const RC=new THREE.Raycaster();const DOWN=new THREE.Vector3(0,0,-1);
 function surfaceAt(x,y,zTop){let best=hmAt(x,y);if(best>zTop)best=-1e9;
   const o=new THREE.Vector3(x,y,zTop);RC.set(o,DOWN);RC.far=zTop-(best>-1e8?best-1:zTop-60);
-  for(const s of solids){const b=s.b;if(x<b.min.x-.2||x>b.max.x+.2||y<b.min.y-.2||y>b.max.y+.2||zTop<b.min.z)continue;
+  for(const s of solids){if(!s.o.visible)continue;const b=s.b;if(x<b.min.x-.2||x>b.max.x+.2||y<b.min.y-.2||y>b.max.y+.2||zTop<b.min.z)continue;
     const h=RC.intersectObject(s.o,true);if(h.length&&h[0].point.z>best)best=h[0].point.z;}
   return best;}
 // ---- walking ----
@@ -303,7 +317,7 @@ function wallAhead(dx,dy,z){ // true if a wall (any solid) stands within body ra
   const L=Math.hypot(dx,dy);if(L<1e-6)return false;const dir=new THREE.Vector3(dx/L,dy/L,0);
   const px=cam.position.x,py=cam.position.y;
   for(const h of [.75,1.3]){HRC.set(new THREE.Vector3(px,py,z+h),dir);HRC.far=.42+L;
-    for(const s of solids){const b=s.b;if(px<b.min.x-1||px>b.max.x+1||py<b.min.y-1||py>b.max.y+1||z+h<b.min.z||z+h>b.max.z)continue;
+    for(const s of solids){if(!s.o.visible)continue;const b=s.b;if(px<b.min.x-1||px>b.max.x+1||py<b.min.y-1||py>b.max.y+1||z+h<b.min.z||z+h>b.max.z)continue;
       if(HRC.intersectObject(s.o,true).length)return true;}}
   return false;}
 function stepWalk(dt){
@@ -428,7 +442,7 @@ mm.addEventListener('click',e=>{const r=mm.getBoundingClientRect(),SC=2.8,W=mm.w
   else{const s=hmAt(x,y);const dz=cam.position.z-ctl.target.z;ctl.target.set(x,y,s);cam.position.set(x,y-30,s+Math.max(25,dz+20));}});
 // ---- start ----
 $('lp').textContent='about 50 MB the first time';
-await loadWorld();drawPins();applySky();
+await loadWorld();if($('tn'))$('tn').oninput=()=>applyThen(+$('tn').value);drawPins();applySky();
 if(innerWidth<600)$('hud').classList.add('min');
 const hm=/#v=([-\d.,]+)/.exec(location.hash);if(hm){const v=hm[1].split(',').map(Number);if(v.length===6&&v.every(isFinite)){cam.position.set(v[0],v[1],v[2]);ctl.target.set(v[3],v[4],v[5]);}}
 else if(!localStorage.getItem('mwseen')){showHelp(true);try{localStorage.setItem('mwseen','1');}catch(e){}}

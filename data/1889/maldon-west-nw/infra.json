@@ -197,7 +197,7 @@
   "pos": [
    249.65,
    111.84,
-   46.62
+   46.63
   ],
   "heading_deg": 0,
   "mesh": "meshes/mw-0011.dae",
@@ -212,9 +212,9 @@
   "bbox_m": [
    5.8,
    12.4,
-   10.2
+   10.9
   ],
-  "tris": 5380,
+  "tris": 5524,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); Covered stairway: three diagonal flights joined by two short landings, weatherboarded below and glazed above, with a hopper ventilator at each landing, a glazed roof that steps up at each landing, and brick walling and piers under it. Rises towards the corridor (the ledge).",
   "corrections": []
  },
