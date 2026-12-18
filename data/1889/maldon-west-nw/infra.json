@@ -300,7 +300,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0030",
+  "id": "MW-0031",
   "type": "track",
   "name": "Maldon West station west road (NW tile)",
   "pos": [
@@ -309,7 +309,7 @@
    46.73
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0030.dae",
+  "mesh": "meshes/mw-0031.dae",
   "status": "traced",
   "era": "1889-1957",
   "sources": [
@@ -328,7 +328,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0031",
+  "id": "MW-0032",
   "type": "track",
   "name": "Maldon West station east road (NW tile)",
   "pos": [
@@ -337,7 +337,7 @@
    46.73
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0031.dae",
+  "mesh": "meshes/mw-0032.dae",
   "status": "traced",
   "era": "1889-1957",
   "sources": [
@@ -356,7 +356,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0042",
+  "id": "MW-0043",
   "type": "lamp",
   "name": "Maldon West west platform lamps",
   "pos": [
@@ -365,7 +365,7 @@
    47.92
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0042.dae",
+  "mesh": "meshes/mw-0043.dae",
   "status": "traced",
   "era": "1889-1957",
   "sources": [
@@ -383,7 +383,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0043",
+  "id": "MW-0044",
   "type": "lamp",
   "name": "Maldon West east platform lamps",
   "pos": [
@@ -392,7 +392,7 @@
    47.92
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0043.dae",
+  "mesh": "meshes/mw-0044.dae",
   "status": "traced",
   "era": "1889-1957",
   "sources": [
@@ -410,7 +410,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0044",
+  "id": "MW-0045",
   "type": "planting",
   "name": "Maldon West west platform hanging baskets",
   "pos": [
@@ -419,7 +419,7 @@
    50.57
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0044.dae",
+  "mesh": "meshes/mw-0045.dae",
   "status": "hypothesis",
   "era": "1889-1939",
   "sources": [
@@ -437,7 +437,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0045",
+  "id": "MW-0046",
   "type": "planting",
   "name": "Maldon West east platform hanging baskets",
   "pos": [
@@ -446,7 +446,7 @@
    50.57
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0045.dae",
+  "mesh": "meshes/mw-0046.dae",
   "status": "hypothesis",
   "era": "1889-1939",
   "sources": [
@@ -464,7 +464,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0046",
+  "id": "MW-0047",
   "type": "sign",
   "name": "MALDON WEST nameboards",
   "pos": [
@@ -473,7 +473,7 @@
    47.92
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0046.dae",
+  "mesh": "meshes/mw-0047.dae",
   "status": "hypothesis",
   "era": "1889-1957",
   "sources": [
@@ -492,7 +492,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0047",
+  "id": "MW-0048",
   "type": "furniture",
   "name": "Platform benches",
   "pos": [
@@ -501,7 +501,7 @@
    47.92
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0047.dae",
+  "mesh": "meshes/mw-0048.dae",
   "status": "hypothesis",
   "era": "1889-1957",
   "sources": [
@@ -519,7 +519,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0048",
+  "id": "MW-0049",
   "type": "furniture",
   "name": "Milk churns and luggage trolley",
   "pos": [
@@ -528,7 +528,7 @@
    47.92
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0048.dae",
+  "mesh": "meshes/mw-0049.dae",
   "status": "hypothesis",
   "era": "1889-1957",
   "sources": [
@@ -546,7 +546,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0049",
+  "id": "MW-0050",
   "type": "fence",
   "name": "White post-and-rail fence along the cutting tops (NW tile)",
   "pos": [
@@ -555,7 +555,7 @@
    56.79
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0049.dae",
+  "mesh": "meshes/mw-0050.dae",
   "status": "hypothesis",
   "era": "1889-1957",
   "sources": [

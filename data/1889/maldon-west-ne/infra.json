@@ -278,7 +278,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0032",
+  "id": "MW-0033",
   "type": "track",
   "name": "Maldon West station west road (NE tile)",
   "pos": [
@@ -287,7 +287,7 @@
    46.74
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0032.dae",
+  "mesh": "meshes/mw-0033.dae",
   "status": "traced",
   "era": "1889-1957",
   "sources": [
@@ -306,7 +306,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0033",
+  "id": "MW-0034",
   "type": "track",
   "name": "Maldon West station east road (NE tile)",
   "pos": [
@@ -315,7 +315,7 @@
    46.74
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0033.dae",
+  "mesh": "meshes/mw-0034.dae",
   "status": "traced",
   "era": "1889-1957",
   "sources": [
@@ -334,7 +334,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0039",
+  "id": "MW-0040",
   "type": "track",
   "name": "Maldon West yard: main (NE tile)",
   "pos": [
@@ -343,7 +343,7 @@
    46.74
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0039.dae",
+  "mesh": "meshes/mw-0040.dae",
   "status": "hypothesis",
   "era": "1889-1959",
   "sources": [
@@ -361,7 +361,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0040",
+  "id": "MW-0041",
   "type": "track",
   "name": "Maldon West yard: siding west (NE tile)",
   "pos": [
@@ -370,7 +370,7 @@
    46.74
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0040.dae",
+  "mesh": "meshes/mw-0041.dae",
   "status": "hypothesis",
   "era": "1889-1959",
   "sources": [
@@ -388,7 +388,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0050",
+  "id": "MW-0051",
   "type": "fence",
   "name": "White post-and-rail fence along the cutting tops (NE tile)",
   "pos": [
@@ -397,7 +397,7 @@
    56.96
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0050.dae",
+  "mesh": "meshes/mw-0051.dae",
   "status": "hypothesis",
   "era": "1889-1957",
   "sources": [
