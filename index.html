@@ -77,6 +77,9 @@ button.on{background:var(--accent);color:#1b1608;border-color:var(--accent)}
       <button id="tourbtn" title="Guided tour with notes on the evidence">&#128214; Guided tour</button>
       <button id="fly" title="Automatic fly-through">&#9654; Fly-through</button>
     </div>
+    <div class="lab">Era <span id="eran" style="color:var(--accent);font-weight:600;margin-left:.4rem">1889</span></div>
+    <div class="row" id="eras" style="flex-wrap:wrap"><button data-e="1889" class="on">1889</button><button data-e="era1910">1910</button><button data-e="era1953">c.1953</button><button data-e="era1957">6 Apr 1957 railtour</button><button data-e="era1973">1970s (illustrative)</button></div>
+    <div class="row"><span id="erat" style="font-size:.78rem;color:var(--dim)">The station as built in 1889 (reconstruction). The booking office, stairs and tower are the same in every era; the platforms, canopies and sidings change.</span></div>
     <div class="lab">Then and now <span id="tny" style="color:var(--accent);font-weight:600;margin-left:.4rem">1889</span></div>
     <div class="row" style="align-items:center"><span style="font-size:.8rem;color:var(--dim)">1889</span><input id="tn" type="range" min="0" max="1" step="0.01" value="0" aria-label="1889 to today" style="flex:1"><span style="font-size:.8rem;color:var(--dim)">Today</span><button id="tnp" title="Play through time">&#9654; Play</button></div>
     <div class="row"><span id="tnt" style="font-size:.78rem;color:var(--dim)">Slide right to see the site as the laser survey sees it now: the roundabout, the bushes and trees. The station is gone; the south portal, the Station Master&rsquo;s house and the goods shed still stand.</span></div>
@@ -256,7 +259,7 @@ async function loadWorld(){
     for(let r=0;r<NV;r++)for(let c=0;c<NV;c++){const X=ox+c,Y=oy+255-r;const fx=Math.min(ox+255,X),fy=Math.max(oy,Math.min(oy+255,Y));const k=r*NV+c;pos[k*3]=X+.5;pos[k*3+1]=Y+.5;pos[k*3+2]=hz(X,Y,fx,fy);uv[k*2]=(X+.5-ox)/256;uv[k*2+1]=(Y+.5-oy)/256;}
     for(let r=0;r<NV-1;r++)for(let c=0;c<NV-1;c++){const a=r*NV+c,b=a+1,d=a+NV,f=d+1;idx.push(a,d,b,b,d,f);}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
-    const tex=tl.load(n+'/ground_1024.png');tex.anisotropy=4;const tm=new THREE.Mesh(g,new THREE.MeshLambertMaterial({map:tex,side:THREE.DoubleSide}));tm.userData.terrain=true;world.add(tm);terr.push(tm);
+    const tex=tl.load(n+'/ground_1024.png');tex.anisotropy=4;const tm=new THREE.Mesh(g,new THREE.MeshLambertMaterial({map:tex,side:THREE.DoubleSide}));tm.userData.terrain=true;tm.userData.tile=e.tile;world.add(tm);terr.push(tm);
     if(HMm.size){const base=new Float32Array(NV*NV),mod=new Float32Array(NV*NV);for(let r=0;r<NV;r++)for(let c=0;c<NV;c++){const X=ox+c,Y=oy+255-r,k=r*NV+c;base[k]=pos[k*3+2];const fx=Math.min(ox+255,X),fy=Math.max(oy,Math.min(oy+255,Y));let v=HMm.get(X+','+Y);if(v===undefined)v=HMm.get(fx+','+fy);mod[k]=v===undefined?base[k]:v;}
       const t2=tl.load('data/modern/'+e.tile+'/ground_1024.png');t2.anisotropy=4;const m2=new THREE.Mesh(g,new THREE.MeshLambertMaterial({map:t2,side:THREE.DoubleSide,transparent:true,opacity:0,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));m2.visible=false;m2.renderOrder=1;world.add(m2);morphs.push({g,base,mod,m2});}
     const im=new Image();im.src=n+'/ground_1024.png';tileImgs.push({im,ox,oy});
@@ -270,6 +273,35 @@ async function loadWorld(){
   $('load').style.display='none';$('bar').style.width='100%';setTimeout(()=>$('bar').style.width='0',600);
   drawBase();
 }
+// ---- era switch: swap the station's meshes (and ground texture) for another year; terrain stays the same ----
+const ERAS={'1889':['1889','The station as built in 1889 (reconstruction). The booking office, stairs and tower are the same in every era; the platforms, canopies and sidings change.'],
+ era1910:['1910','About 1910, from the postcard view of the booking office (ES-5649).'],
+ era1953:['c.1953','About 1953, fitted to the Transport Library photograph: no canopies, rubble walls where the platform buildings stood.'],
+ era1957:['6 Apr 1957','The day of the railtour. The camera for the 1957 photograph is not yet fitted, so details are less certain.'],
+ era1973:['1970s','Illustrative only: bare masonry over the arch, station gone. House position and gangway are still being settled.']};
+let eraKey='1889',eraBusy=false;
+async function switchEra(key){
+  if(eraBusy||key===eraKey||!ERAS[key])return;eraBusy=true;
+  const B='data/'+key+'/';
+  try{
+    const man=await (await fetch(B+'MANIFEST.json')).json();
+    for(const w of objs){world.remove(w);w.traverse(o=>{if(o.isMesh){o.geometry&&o.geometry.dispose();}});}
+    objs.length=0;solids.length=0;
+    const jobs=[];
+    for(const e of man){const n=B+e.tile,ox=256*e.i,oy=256*e.j;
+      const inf=await (await fetch(n+'/infra.json')).json();
+      for(const r of inf){jobs.push(new Promise(res=>L.load(n+'/'+r.mesh,d=>{d.scene.rotation.set(0,0,0);d.scene.traverse(o=>{if(o.isMesh&&o.material){o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{m.side=THREE.DoubleSide;m.userData.o0=m.opacity;m.userData.t0=m.transparent;});}});const w=new THREE.Group();w.position.set(ox+r.pos[0],oy+r.pos[1],r.pos[2]-21);w.userData.rec=r;w.add(d.scene);world.add(w);objs.push(w);res();},undefined,()=>res())));}
+      const ti=terr.findIndex(t=>t.userData.tile===e.tile);if(ti>=0){const tex=tl.load(n+'/ground_1024.png');tex.anisotropy=4;terr[ti].material.map=tex;terr[ti].material.needsUpdate=true;}}
+    await Promise.all(jobs);
+    world.updateMatrixWorld(true);
+    for(const w of objs){const b=new THREE.Box3().setFromObject(w);if(isFinite(b.min.x))solids.push({o:w,b});}
+    eraKey=key;applyThen(tNow);
+    document.querySelectorAll('#eras button').forEach(b=>b.classList.toggle('on',b.dataset.e===key));
+    $('eran').textContent=ERAS[key][0];$('erat').textContent=ERAS[key][1];
+  }catch(err){console.error('era switch failed',err);}
+  eraBusy=false;
+}
+document.querySelectorAll('#eras button').forEach(b=>b.onclick=()=>switchEra(b.dataset.e));
 // ---- ground queries for walking ----
 const KEEP=/south portal|tunnel under Spital|house plot|goods shed \(/i;   // still standing today: kept in the Today view
 let tnQ=false;

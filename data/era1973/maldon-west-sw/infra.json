@@ -1,0 +1,191 @@
+[
+ {
+  "id": "MW-0005",
+  "type": "building",
+  "name": "Maldon West goods shed office",
+  "pos": [
+   226.49,
+   79.67,
+   44.97
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0005.dae",
+  "status": "traced",
+  "era": "1890s",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "footprint measured; height and roof inferred",
+  "parent": null,
+  "bbox_m": [
+   4.9,
+   10.1,
+   7.4
+  ],
+  "tris": 50,
+  "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); plain gabled box.",
+  "corrections": []
+ },
+ {
+  "id": "MW-0008",
+  "type": "building",
+  "name": "Railway cottages, Nos 105/107 Spital Road (pair)",
+  "pos": [
+   234.61,
+   212.02,
+   50.42
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0008.dae",
+  "status": "traced",
+  "era": "1890s",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "footprint measured; height and roof inferred",
+  "parent": null,
+  "bbox_m": [
+   15.9,
+   19.0,
+   10.5
+  ],
+  "tris": 86,
+  "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); plain gabled box.",
+  "corrections": []
+ },
+ {
+  "id": "MW-0013",
+  "type": "building",
+  "name": "Maldon West end and side loading dock",
+  "pos": [
+   252.29,
+   180.51,
+   45.76
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0013.dae",
+  "status": "traced",
+  "era": "1890s",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "footprint measured; height inferred",
+  "parent": null,
+  "bbox_m": [
+   8.5,
+   11.0,
+   4.3
+  ],
+  "tris": 18,
+  "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); 1.1 m dock.",
+  "corrections": []
+ },
+ {
+  "id": "MW-0015",
+  "type": "road",
+  "name": "Spital Road (sw tile)",
+  "pos": [
+   151.16,
+   128.15,
+   47.7
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0015.dae",
+  "status": "traced",
+  "era": "1890s",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "line from the 25-inch map and the old road ridge in the LIDAR where mapped, else INFERRED; widths estimated",
+  "parent": null,
+  "bbox_m": [
+   175.8,
+   257.4,
+   7.1
+  ],
+  "tris": 1236,
+  "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); continuous and level over the deck.",
+  "corrections": []
+ },
+ {
+  "id": "MW-0018",
+  "type": "road",
+  "name": "West Station Yard access road (sw tile)",
+  "pos": [
+   223.02,
+   142.49,
+   48.35
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0018.dae",
+  "status": "traced",
+  "era": "1890s",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "line from the 25-inch map and the old road ridge in the LIDAR where mapped, else INFERRED; widths estimated",
+  "parent": null,
+  "bbox_m": [
+   46.8,
+   110.8,
+   4.5
+  ],
+  "tris": 480,
+  "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); continuous and level over the deck.",
+  "corrections": []
+ },
+ {
+  "id": "MW-0019",
+  "type": "road",
+  "name": "Hairpin spur to the W.M yard (sw tile)",
+  "pos": [
+   240.82,
+   160.58,
+   49.23
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0019.dae",
+  "status": "traced",
+  "era": "1890s",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "line from the 25-inch map and the old road ridge in the LIDAR where mapped, else INFERRED; widths estimated",
+  "parent": null,
+  "bbox_m": [
+   19.6,
+   36.4,
+   1.2
+  ],
+  "tris": 180,
+  "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); continuous and level over the deck.",
+  "corrections": []
+ },
+ {
+  "id": "MW-0020",
+  "type": "building",
+  "name": "Cottages 101-107 Spital Road (two pairs)",
+  "pos": [
+   202.68,
+   217.72,
+   49.81
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0020.dae",
+  "status": "traced",
+  "era": "1889-1957",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "INVENTED positions along the road; form from Muse's evidence notes",
+  "parent": null,
+  "bbox_m": [
+   24.8,
+   32.9,
+   10.9
+  ],
+  "tris": 396,
+  "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); two semi-detached pairs, 5.2 m high, slate roof, rendered upper storey (tile-hung gables not modelled), blue-brick front walls.",
+  "corrections": []
+ }
+]

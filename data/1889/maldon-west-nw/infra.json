@@ -4,8 +4,8 @@
   "type": "platform",
   "name": "Maldon West west platform",
   "pos": [
-   235.96,
-   175.15,
+   237.74,
+   171.26,
    45.52
   ],
   "heading_deg": 0,
@@ -18,8 +18,8 @@
   "confidence": "footprint measured; height inferred",
   "parent": null,
   "bbox_m": [
-   30.5,
-   118.7,
+   32.5,
+   126.5,
    2.4
   ],
   "tris": 116,
@@ -31,7 +31,7 @@
   "type": "platform",
   "name": "Maldon West east platform",
   "pos": [
-   249.48,
+   249.89,
    172.46,
    45.52
   ],
@@ -46,7 +46,7 @@
   "confidence": "footprint measured; height inferred",
   "parent": null,
   "bbox_m": [
-   36.6,
+   35.7,
    124.7,
    2.4
   ],
@@ -59,7 +59,7 @@
   "type": "canopy",
   "name": "Maldon West west platform canopy",
   "pos": [
-   244.49,
+   245.43,
    136.04,
    45.52
   ],
@@ -86,7 +86,7 @@
   "type": "canopy",
   "name": "Maldon West east platform canopy",
   "pos": [
-   254.14,
+   255.1,
    146.83,
    45.52
   ],
@@ -167,8 +167,8 @@
   "type": "building",
   "name": "Maldon West brick tower",
   "pos": [
-   248.0,
-   104.97,
+   250.46,
+   105.57,
    47.52
   ],
   "heading_deg": 0,
@@ -184,7 +184,7 @@
   "bbox_m": [
    5.4,
    5.4,
-   13.5
+   12.9
   ],
   "tris": 540,
   "notes": "Position beside the west stair head; 3.8 m square, eaves 3.6 m above the walkway floor; windows, courses and gable read from the photograph.",
@@ -195,9 +195,9 @@
   "type": "stairs",
   "name": "Maldon West west covered stairway",
   "pos": [
-   248.97,
-   114.61,
-   46.63
+   250.55,
+   115.24,
+   46.38
   ],
   "heading_deg": 0,
   "mesh": "meshes/mw-0011.dae",
@@ -210,9 +210,9 @@
   "confidence": "footprint measured; flights, landings, boarding, glazing and roof steps read from the pre-1938 photograph (maldon-west-25_o.jpg); rise and widths inferred",
   "parent": "MW-0008",
   "bbox_m": [
-   5.8,
-   12.4,
-   10.9
+   6.4,
+   12.9,
+   10.0
   ],
   "tris": 5524,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); Covered stairway: three diagonal flights joined by two short landings, weatherboarded below and glazed above, with a hopper ventilator at each landing, a glazed roof that steps up at each landing, and brick walling and piers under it. Rises towards the corridor (the ledge).",
@@ -304,8 +304,8 @@
   "type": "track",
   "name": "Maldon West station west road (NW tile)",
   "pos": [
-   239.42,
-   180.2,
+   239.65,
+   180.3,
    46.73
   ],
   "heading_deg": 0,
@@ -319,8 +319,8 @@
   "confidence": "line from the 1890s map (about 1-2 m); two tracks through the tunnel and the station (Jon, from the 1960s photograph and the map: two sets of rails 3.3 m apart at the mouth), double on to Maldon East at the peak (ECC survey)",
   "parent": null,
   "bbox_m": [
-   41.4,
-   153.2,
+   41.0,
+   153.4,
    0.5
   ],
   "tris": 4126,
@@ -332,8 +332,8 @@
   "type": "track",
   "name": "Maldon West station east road (NW tile)",
   "pos": [
-   240.95,
-   186.89,
+   241.44,
+   187.07,
    46.73
   ],
   "heading_deg": 0,
@@ -347,11 +347,11 @@
   "confidence": "line from the 1890s map (about 1-2 m); two tracks through the tunnel and the station (Jon, from the 1960s photograph and the map: two sets of rails 3.3 m apart at the mouth), double on to Maldon East at the peak (ECC survey)",
   "parent": null,
   "bbox_m": [
-   38.1,
-   141.2,
+   37.2,
+   139.6,
    0.5
   ],
-  "tris": 3780,
+  "tris": 3742,
   "notes": "Two tracks through the tunnel (3.27 m centres) and the platforms (flaring to 4.6 m) and on north to Maldon East. South of the tunnel mouth the east track curves away as the main line and the west track runs on as the yard siding. After the LNER singled the line (1923-24) the roads merged north of the platforms (build with MW_ERA=later). The yard sidings are separate.",
   "corrections": []
  },
@@ -360,7 +360,7 @@
   "type": "lamp",
   "name": "Maldon West west platform lamps",
   "pos": [
-   231.36,
+   232.23,
    192.0,
    47.92
   ],
@@ -374,7 +374,7 @@
   "confidence": "inferred",
   "parent": "MW-0001",
   "bbox_m": [
-   17.6,
+   17.7,
    72.4,
    3.6
   ],
@@ -387,7 +387,7 @@
   "type": "lamp",
   "name": "Maldon West east platform lamps",
   "pos": [
-   247.45,
+   248.34,
    192.0,
    47.92
   ],
@@ -401,7 +401,7 @@
   "confidence": "inferred",
   "parent": "MW-0002",
   "bbox_m": [
-   22.3,
+   22.4,
    72.4,
    3.6
   ],
@@ -414,8 +414,8 @@
   "type": "planting",
   "name": "Maldon West west platform hanging baskets",
   "pos": [
-   245.32,
-   136.16,
+   246.26,
+   136.15,
    50.57
   ],
   "heading_deg": 0,
@@ -441,8 +441,8 @@
   "type": "planting",
   "name": "Maldon West east platform hanging baskets",
   "pos": [
-   253.91,
-   144.23,
+   254.87,
+   144.22,
    50.57
   ],
   "heading_deg": 0,
@@ -468,7 +468,7 @@
   "type": "sign",
   "name": "MALDON WEST nameboards",
   "pos": [
-   238.08,
+   238.95,
    194.0,
    47.92
   ],
@@ -483,7 +483,7 @@
   "confidence": "DRESSING: three boards per platform, facing the track; lettering style and spacing guessed",
   "parent": null,
   "bbox_m": [
-   23.5,
+   23.6,
    38.9,
    1.8
   ],
@@ -496,8 +496,8 @@
   "type": "furniture",
   "name": "Platform benches",
   "pos": [
-   254.81,
-   140.36,
+   255.79,
+   140.56,
    47.92
   ],
   "heading_deg": 0,
@@ -523,8 +523,8 @@
   "type": "furniture",
   "name": "Milk churns and luggage trolley",
   "pos": [
-   247.98,
-   171.17,
+   249.0,
+   171.34,
    47.92
   ],
   "heading_deg": 0,
@@ -537,7 +537,7 @@
   "confidence": "DRESSING: typical platform props, positions invented",
   "parent": null,
   "bbox_m": [
-   7.8,
+   7.7,
    28.7,
    1.2
   ],
