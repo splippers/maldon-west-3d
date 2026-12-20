@@ -86,7 +86,7 @@
   "name": "Spital Road (sw tile)",
   "pos": [
    151.16,
-   128.15,
+   128.18,
    47.7
   ],
   "heading_deg": 0,
@@ -99,8 +99,8 @@
   "confidence": "line from the 25-inch map and the old road ridge in the LIDAR where mapped, else INFERRED; widths estimated",
   "parent": null,
   "bbox_m": [
-   175.8,
-   257.4,
+   176.2,
+   257.5,
    7.1
   ],
   "tris": 1236,

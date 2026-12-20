@@ -237,8 +237,8 @@
   "confidence": "line from the 25-inch map and the old road ridge in the LIDAR where mapped, else INFERRED; widths estimated",
   "parent": null,
   "bbox_m": [
-   24.4,
-   51.6,
+   24.5,
+   51.7,
    0.6
   ],
   "tris": 212,

@@ -195,40 +195,12 @@
   "corrections": []
  },
  {
-  "id": "MW-0022",
-  "type": "building",
-  "name": "Brick walls along the road edge and the platform backs",
-  "pos": [
-   4.36,
-   93.46,
-   46.72
-  ],
-  "heading_deg": 0,
-  "mesh": "meshes/mw-0022.dae",
-  "status": "traced",
-  "era": "1890s",
-  "sources": [
-   "OS25 1890s map (NLS)",
-   "photo-informed"
-  ],
-  "confidence": "positions from the traced road edge and platform polygons; height 1.1 m, blue engineering brick over the tunnel (survey), red elsewhere, all estimated",
-  "parent": null,
-  "bbox_m": [
-   51.6,
-   123.5,
-   9.6
-  ],
-  "tris": 3360,
-  "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); the Essex survey records a blue-brick wall on the east side of Spital Road above the south cutting; walls elsewhere are inferred from Jon's reading of the photographs, not measured.",
-  "corrections": []
- },
- {
   "id": "MW-0025",
   "type": "road",
   "name": "Spital Road (ne tile)",
   "pos": [
-   71.7,
-   152.92,
+   71.71,
+   152.89,
    54.83
   ],
   "heading_deg": 0,
@@ -241,8 +213,8 @@
   "confidence": "line from the 25-inch map and the old road ridge in the LIDAR where mapped, else INFERRED; widths estimated",
   "parent": null,
   "bbox_m": [
-   148.9,
-   210.1,
+   148.2,
+   209.8,
    3.3
   ],
   "tris": 1024,
