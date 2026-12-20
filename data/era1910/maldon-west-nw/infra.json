@@ -182,8 +182,8 @@
   "confidence": "footprint measured; flights, landings, boarding, glazing and roof steps read from the pre-1938 photograph (maldon-west-25_o.jpg); rise and widths inferred",
   "parent": "MW-0008",
   "bbox_m": [
-   6.4,
-   12.9,
+   5.9,
+   12.8,
    10.0
   ],
   "tris": 5524,
