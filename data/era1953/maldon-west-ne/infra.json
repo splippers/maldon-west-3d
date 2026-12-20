@@ -59,9 +59,9 @@
   "type": "building",
   "name": "Maldon West glazed companionway on the ledge above the north arch (c.1953: some panes broken)",
   "pos": [
-   2.19,
-   108.59,
-   53.1
+   4.76,
+   109.01,
+   48.69
   ],
   "heading_deg": 0,
   "mesh": "meshes/mw-0007.dae",
@@ -74,11 +74,11 @@
   "confidence": "run from the stair footprints; width, level, set-back, overhang and glazing inferred (ledge: Jon, from the pre-1938 and 1957 photographs)",
   "parent": "MW-0006",
   "bbox_m": [
-   14.4,
-   5.5,
-   3.4
+   19.6,
+   6.4,
+   7.8
   ],
-  "tris": 564,
+  "tris": 826,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); A narrow glazed walkway resting on a ledge cut back into the structure above the tunnel arch, oversailing it slightly for a little more room, with no timber supports (Jon). Shallow lean-to roof against the upper wall; a stair joins each end. Gone by 1957.",
   "corrections": []
  },
@@ -106,7 +106,7 @@
    12.8,
    10.0
   ],
-  "tris": 5312,
+  "tris": 5288,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); Covered stairway: three diagonal flights joined by two short landings, weatherboarded below and glazed above, with a hopper ventilator at each landing, a glazed roof that steps up at each landing, and brick walling and piers under it. Rises towards the corridor (the ledge).",
   "corrections": []
  },
@@ -134,7 +134,7 @@
    68.4,
    13.4
   ],
-  "tris": 5140,
+  "tris": 5296,
   "notes": "It carries TWO tracks (Jon, from the 1960s photograph and the map: two sets of rails 3.3 m apart at the mouth), so there is no room for a footway. Hatched strips on the 25-inch map give the outer faces at N 206326 and N 206389; arch span 6.2 m inferred from the two tracks; road deck taken at 33.8 m OD (today's ground over it is 34-36 m, bypass fill).",
   "corrections": []
  },
