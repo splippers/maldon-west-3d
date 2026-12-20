@@ -59,8 +59,8 @@
   "type": "building",
   "name": "Maldon West glazed companionway on the ledge above the north arch",
   "pos": [
-   2.07,
-   109.08,
+   2.19,
+   108.59,
    53.1
   ],
   "heading_deg": 0,
@@ -74,8 +74,8 @@
   "confidence": "run from the stair footprints; width, level, set-back, overhang and glazing inferred (ledge: Jon, from the pre-1938 and 1957 photographs)",
   "parent": "MW-0008",
   "bbox_m": [
-   14.7,
-   6.5,
+   14.4,
+   5.5,
    3.4
   ],
   "tris": 584,
@@ -87,8 +87,8 @@
   "type": "stairs",
   "name": "Maldon West east covered stairway",
   "pos": [
-   5.91,
-   118.02,
+   6.15,
+   117.04,
    46.32
   ],
   "heading_deg": 0,
