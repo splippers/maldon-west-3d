@@ -129,9 +129,9 @@
   "bbox_m": [
    10.3,
    20.8,
-   7.7
+   8.8
   ],
-  "tris": 66,
+  "tris": 474,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); plain gabled box, no windows or doors yet.",
   "corrections": []
  },
@@ -186,7 +186,7 @@
    5.4,
    12.9
   ],
-  "tris": 540,
+  "tris": 602,
   "notes": "Position beside the west stair head; 3.8 m square, eaves 3.6 m above the walkway floor; windows, courses and gable read from the photograph.",
   "corrections": []
  },
@@ -214,7 +214,7 @@
    12.8,
    10.0
   ],
-  "tris": 5468,
+  "tris": 5524,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); Covered stairway: three diagonal flights joined by two short landings, weatherboarded below and glazed above, with a hopper ventilator at each landing, a glazed roof that steps up at each landing, and brick walling and piers under it. Rises towards the corridor (the ledge).",
   "corrections": []
  },

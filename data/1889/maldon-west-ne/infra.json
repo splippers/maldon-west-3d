@@ -20,9 +20,9 @@
   "bbox_m": [
    15.0,
    26.9,
-   8.2
+   9.3
   ],
-  "tris": 104,
+  "tris": 650,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); plain gabled box, no windows or doors yet.",
   "corrections": []
  },
@@ -50,7 +50,7 @@
    20.5,
    8.5
   ],
-  "tris": 4150,
+  "tris": 4174,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); cottage-style block over the north portal modelled from the 1910 photograph: steep slate roof, two chimney stacks, half-timbered porch gable, bay window. The porch is on the platform side, linking the two stairwells (Jon); the bay window is on the road side (guessed); heights are inferred.",
   "corrections": []
  },
@@ -78,7 +78,7 @@
    6.2,
    6.0
   ],
-  "tris": 808,
+  "tris": 1104,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); A narrow glazed walkway resting on a ledge cut back into the structure above the tunnel arch, oversailing it slightly for a little more room, with no timber supports (Jon). Shallow lean-to roof against the upper wall; a stair joins each end. Gone by 1957.",
   "corrections": []
  },
@@ -106,7 +106,7 @@
    12.8,
    10.0
   ],
-  "tris": 5492,
+  "tris": 5548,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); Covered stairway: three diagonal flights joined by two short landings, weatherboarded below and glazed above, with a hopper ventilator at each landing, a glazed roof that steps up at each landing, and brick walling and piers under it. Rises towards the corridor (the ledge).",
   "corrections": []
  },

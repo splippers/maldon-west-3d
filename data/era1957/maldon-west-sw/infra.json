@@ -189,7 +189,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0027",
+  "id": "MW-0028",
   "type": "track",
   "name": "Maldon West yard: dock spur (SW tile)",
   "pos": [
@@ -198,7 +198,7 @@
    44.68
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0027.dae",
+  "mesh": "meshes/mw-0028.dae",
   "status": "hypothesis",
   "era": "1889-1959",
   "sources": [

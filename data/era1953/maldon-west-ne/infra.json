@@ -4,8 +4,8 @@
   "type": "building",
   "name": "Maldon West east platform building (c.1953: demolished to rubble walls)",
   "pos": [
-   4.97,
-   143.08,
+   4.66,
+   143.03,
    44.92
   ],
   "heading_deg": 0,
@@ -18,11 +18,11 @@
   "confidence": "footprint measured; height, roof and windows inferred",
   "parent": null,
   "bbox_m": [
-   11.2,
-   23.9,
-   5.4
+   14.7,
+   26.2,
+   10.6
   ],
-  "tris": 63,
+  "tris": 426,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); plain gabled box, no windows or doors yet.",
   "corrections": []
  },
@@ -50,7 +50,7 @@
    20.5,
    8.5
   ],
-  "tris": 4150,
+  "tris": 4174,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); cottage-style block over the north portal modelled from the 1910 photograph: steep slate roof, two chimney stacks, half-timbered porch gable, bay window. The porch is on the platform side, linking the two stairwells (Jon); the bay window is on the road side (guessed); heights are inferred.",
   "corrections": []
  },
@@ -78,7 +78,7 @@
    6.2,
    6.0
   ],
-  "tris": 790,
+  "tris": 1078,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); A narrow glazed walkway resting on a ledge cut back into the structure above the tunnel arch, oversailing it slightly for a little more room, with no timber supports (Jon). Shallow lean-to roof against the upper wall; a stair joins each end. Gone by 1957.",
   "corrections": []
  },
@@ -102,11 +102,11 @@
   "confidence": "footprint measured; flights, landings, boarding, glazing and roof steps read from the pre-1938 photograph (maldon-west-25_o.jpg); rise and widths inferred",
   "parent": "MW-0006",
   "bbox_m": [
-   5.9,
-   12.8,
-   10.0
+   5.5,
+   12.6,
+   8.4
   ],
-  "tris": 5288,
+  "tris": 1820,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); Covered stairway: three diagonal flights joined by two short landings, weatherboarded below and glazed above, with a hopper ventilator at each landing, a glazed roof that steps up at each landing, and brick walling and piers under it. Rises towards the corridor (the ledge).",
   "corrections": []
  },
@@ -334,7 +334,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0038",
+  "id": "MW-0039",
   "type": "track",
   "name": "Maldon West yard: main (NE tile)",
   "pos": [
@@ -343,7 +343,7 @@
    46.74
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0038.dae",
+  "mesh": "meshes/mw-0039.dae",
   "status": "hypothesis",
   "era": "1889-1959",
   "sources": [
@@ -361,7 +361,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0039",
+  "id": "MW-0040",
   "type": "track",
   "name": "Maldon West yard: siding west (NE tile)",
   "pos": [
@@ -370,7 +370,7 @@
    46.74
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0039.dae",
+  "mesh": "meshes/mw-0040.dae",
   "status": "hypothesis",
   "era": "1889-1959",
   "sources": [
@@ -388,7 +388,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0045",
+  "id": "MW-0046",
   "type": "fence",
   "name": "White post-and-rail fence along the cutting tops (NE tile)",
   "pos": [
@@ -397,7 +397,7 @@
    56.96
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0045.dae",
+  "mesh": "meshes/mw-0046.dae",
   "status": "hypothesis",
   "era": "1889-1957",
   "sources": [

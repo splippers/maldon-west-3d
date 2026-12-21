@@ -23,7 +23,7 @@
    20.5,
    8.5
   ],
-  "tris": 4150,
+  "tris": 4174,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); cottage-style block over the north portal modelled from the 1910 photograph: steep slate roof, two chimney stacks, half-timbered porch gable, bay window. The porch is on the platform side, linking the two stairwells (Jon); the bay window is on the road side (guessed); heights are inferred.",
   "corrections": []
  },
@@ -251,7 +251,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0032",
+  "id": "MW-0033",
   "type": "track",
   "name": "Maldon West yard: main (NE tile)",
   "pos": [
@@ -260,7 +260,7 @@
    46.74
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0032.dae",
+  "mesh": "meshes/mw-0033.dae",
   "status": "hypothesis",
   "era": "1889-1959",
   "sources": [
@@ -278,7 +278,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0033",
+  "id": "MW-0034",
   "type": "track",
   "name": "Maldon West yard: siding west (NE tile)",
   "pos": [
@@ -287,7 +287,7 @@
    46.74
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0033.dae",
+  "mesh": "meshes/mw-0034.dae",
   "status": "hypothesis",
   "era": "1889-1959",
   "sources": [

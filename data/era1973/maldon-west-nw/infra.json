@@ -134,5 +134,32 @@
   "tris": 212,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); continuous and level over the deck.",
   "corrections": []
+ },
+ {
+  "id": "MW-0021",
+  "type": "points",
+  "name": "Maldon West station throat points (NW tile)",
+  "pos": [
+   225.28,
+   249.18,
+   46.99
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0021.dae",
+  "status": "hypothesis",
+  "era": "1889-1957",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "INFERRED: standard symmetrical points where the two roads meet the single line; exact positions and the signalling are not known",
+  "parent": null,
+  "bbox_m": [
+   4.4,
+   9.9,
+   0.9
+  ],
+  "tris": 140,
+  "notes": "Switch blades, stretcher bars, frog, check rails, a lever stand and rodding at each end of the double-track section. The merge geometry is a smooth 22 m ramp.",
+  "corrections": []
  }
 ]

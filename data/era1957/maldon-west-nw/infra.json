@@ -168,9 +168,9 @@
   "type": "track",
   "name": "Maldon West station west road (NW tile)",
   "pos": [
-   239.65,
-   180.3,
-   46.73
+   241.03,
+   178.04,
+   46.74
   ],
   "heading_deg": 0,
   "mesh": "meshes/mw-0023.dae",
@@ -183,11 +183,11 @@
   "confidence": "line from the 1890s map (about 1-2 m); two tracks through the tunnel and the station (Jon, from the 1960s photograph and the map: two sets of rails 3.3 m apart at the mouth), double on to Maldon East at the peak (ECC survey)",
   "parent": null,
   "bbox_m": [
-   41.0,
-   153.4,
+   38.2,
+   148.9,
    0.5
   ],
-  "tris": 4126,
+  "tris": 3994,
   "notes": "Two tracks through the tunnel (3.27 m centres) and the platforms (flaring to 4.6 m) and on north to Maldon East. South of the tunnel mouth the east track curves away as the main line and the west track runs on as the yard siding. After the LNER singled the line (1923-24) the roads merged north of the platforms (build with MW_ERA=later). The yard sidings are separate.",
   "corrections": []
  },
@@ -196,9 +196,9 @@
   "type": "track",
   "name": "Maldon West station east road (NW tile)",
   "pos": [
-   241.44,
-   187.07,
-   46.73
+   241.03,
+   185.14,
+   46.74
   ],
   "heading_deg": 0,
   "mesh": "meshes/mw-0024.dae",
@@ -211,12 +211,39 @@
   "confidence": "line from the 1890s map (about 1-2 m); two tracks through the tunnel and the station (Jon, from the 1960s photograph and the map: two sets of rails 3.3 m apart at the mouth), double on to Maldon East at the peak (ECC survey)",
   "parent": null,
   "bbox_m": [
-   37.2,
-   139.6,
+   38.0,
+   135.8,
    0.5
   ],
-  "tris": 3742,
+  "tris": 3648,
   "notes": "Two tracks through the tunnel (3.27 m centres) and the platforms (flaring to 4.6 m) and on north to Maldon East. South of the tunnel mouth the east track curves away as the main line and the west track runs on as the yard siding. After the LNER singled the line (1923-24) the roads merged north of the platforms (build with MW_ERA=later). The yard sidings are separate.",
+  "corrections": []
+ },
+ {
+  "id": "MW-0027",
+  "type": "points",
+  "name": "Maldon West station throat points (NW tile)",
+  "pos": [
+   225.28,
+   249.18,
+   46.99
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0027.dae",
+  "status": "hypothesis",
+  "era": "1889-1957",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "INFERRED: standard symmetrical points where the two roads meet the single line; exact positions and the signalling are not known",
+  "parent": null,
+  "bbox_m": [
+   4.4,
+   9.9,
+   0.9
+  ],
+  "tris": 140,
+  "notes": "Switch blades, stretcher bars, frog, check rails, a lever stand and rodding at each end of the double-track section. The merge geometry is a smooth 22 m ramp.",
   "corrections": []
  }
 ]

@@ -55,7 +55,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0034",
+  "id": "MW-0035",
   "type": "track",
   "name": "Maldon West yard: main (SE tile)",
   "pos": [
@@ -64,7 +64,7 @@
    44.62
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0034.dae",
+  "mesh": "meshes/mw-0035.dae",
   "status": "hypothesis",
   "era": "1889-1959",
   "sources": [
@@ -82,7 +82,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0035",
+  "id": "MW-0036",
   "type": "track",
   "name": "Maldon West yard: siding west (SE tile)",
   "pos": [
@@ -91,7 +91,7 @@
    44.65
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0035.dae",
+  "mesh": "meshes/mw-0036.dae",
   "status": "hypothesis",
   "era": "1889-1959",
   "sources": [
@@ -109,7 +109,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0036",
+  "id": "MW-0037",
   "type": "track",
   "name": "Maldon West yard: shed siding (SE tile)",
   "pos": [
@@ -118,7 +118,7 @@
    44.65
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0036.dae",
+  "mesh": "meshes/mw-0037.dae",
   "status": "hypothesis",
   "era": "1889-1959",
   "sources": [
@@ -136,7 +136,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0037",
+  "id": "MW-0038",
   "type": "track",
   "name": "Maldon West yard: dock spur (SE tile)",
   "pos": [
@@ -145,7 +145,7 @@
    45.77
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0037.dae",
+  "mesh": "meshes/mw-0038.dae",
   "status": "hypothesis",
   "era": "1889-1959",
   "sources": [
@@ -163,7 +163,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0040",
+  "id": "MW-0041",
   "type": "rolling_stock",
   "name": "Open goods wagons on the west siding",
   "pos": [
@@ -172,7 +172,7 @@
    46.91
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0040.dae",
+  "mesh": "meshes/mw-0041.dae",
   "status": "hypothesis",
   "era": "1889-1959",
   "sources": [

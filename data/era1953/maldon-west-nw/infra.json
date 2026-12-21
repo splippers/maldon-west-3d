@@ -73,11 +73,11 @@
   "confidence": "footprint measured; height, roof and windows inferred",
   "parent": null,
   "bbox_m": [
-   8.4,
-   18.5,
-   5.6
+   8.9,
+   19.0,
+   8.9
   ],
-  "tris": 23,
+  "tris": 758,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); plain gabled box, no windows or doors yet.",
   "corrections": []
  },
@@ -87,7 +87,7 @@
   "name": "Maldon West east platform annex (c.1953: demolished to rubble walls)",
   "pos": [
    255.5,
-   161.57,
+   161.56,
    44.92
   ],
   "heading_deg": 0,
@@ -100,11 +100,11 @@
   "confidence": "footprint measured; height, roof and windows inferred",
   "parent": null,
   "bbox_m": [
-   2.5,
-   8.1,
+   3.0,
+   8.6,
    4.6
   ],
-  "tris": 28,
+  "tris": 292,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); plain gabled box, no windows or doors yet.",
   "corrections": []
  },
@@ -132,7 +132,7 @@
    5.4,
    11.6
   ],
-  "tris": 540,
+  "tris": 602,
   "notes": "Position beside the west stair head; 3.8 m square, eaves 3.6 m above the walkway floor; windows, courses and gable read from the photograph.",
   "corrections": []
  },
@@ -156,11 +156,11 @@
   "confidence": "footprint measured; flights, landings, boarding, glazing and roof steps read from the pre-1938 photograph (maldon-west-25_o.jpg); rise and widths inferred",
   "parent": "MW-0006",
   "bbox_m": [
-   5.9,
-   12.8,
-   10.0
+   5.5,
+   12.6,
+   8.3
   ],
-  "tris": 5264,
+  "tris": 1820,
   "notes": "Footprint traced from the 1890s OS 25-inch map (about 1-2 m); Covered stairway: three diagonal flights joined by two short landings, weatherboarded below and glazed above, with a hopper ventilator at each landing, a glazed roof that steps up at each landing, and brick walling and piers under it. Rises towards the corridor (the ledge).",
   "corrections": []
  },
@@ -250,9 +250,9 @@
   "type": "track",
   "name": "Maldon West station west road (NW tile)",
   "pos": [
-   239.65,
-   180.3,
-   46.73
+   241.03,
+   178.04,
+   46.74
   ],
   "heading_deg": 0,
   "mesh": "meshes/mw-0029.dae",
@@ -265,11 +265,11 @@
   "confidence": "line from the 1890s map (about 1-2 m); two tracks through the tunnel and the station (Jon, from the 1960s photograph and the map: two sets of rails 3.3 m apart at the mouth), double on to Maldon East at the peak (ECC survey)",
   "parent": null,
   "bbox_m": [
-   41.0,
-   153.4,
+   38.2,
+   148.9,
    0.5
   ],
-  "tris": 4126,
+  "tris": 3994,
   "notes": "Two tracks through the tunnel (3.27 m centres) and the platforms (flaring to 4.6 m) and on north to Maldon East. South of the tunnel mouth the east track curves away as the main line and the west track runs on as the yard siding. After the LNER singled the line (1923-24) the roads merged north of the platforms (build with MW_ERA=later). The yard sidings are separate.",
   "corrections": []
  },
@@ -278,9 +278,9 @@
   "type": "track",
   "name": "Maldon West station east road (NW tile)",
   "pos": [
-   241.44,
-   187.07,
-   46.73
+   241.03,
+   185.14,
+   46.74
   ],
   "heading_deg": 0,
   "mesh": "meshes/mw-0030.dae",
@@ -293,16 +293,43 @@
   "confidence": "line from the 1890s map (about 1-2 m); two tracks through the tunnel and the station (Jon, from the 1960s photograph and the map: two sets of rails 3.3 m apart at the mouth), double on to Maldon East at the peak (ECC survey)",
   "parent": null,
   "bbox_m": [
-   37.2,
-   139.6,
+   38.0,
+   135.8,
    0.5
   ],
-  "tris": 3742,
+  "tris": 3648,
   "notes": "Two tracks through the tunnel (3.27 m centres) and the platforms (flaring to 4.6 m) and on north to Maldon East. South of the tunnel mouth the east track curves away as the main line and the west track runs on as the yard siding. After the LNER singled the line (1923-24) the roads merged north of the platforms (build with MW_ERA=later). The yard sidings are separate.",
   "corrections": []
  },
  {
-  "id": "MW-0041",
+  "id": "MW-0033",
+  "type": "points",
+  "name": "Maldon West station throat points (NW tile)",
+  "pos": [
+   225.28,
+   249.18,
+   46.99
+  ],
+  "heading_deg": 0,
+  "mesh": "meshes/mw-0033.dae",
+  "status": "hypothesis",
+  "era": "1889-1957",
+  "sources": [
+   "OS25 1890s map (NLS)"
+  ],
+  "confidence": "INFERRED: standard symmetrical points where the two roads meet the single line; exact positions and the signalling are not known",
+  "parent": null,
+  "bbox_m": [
+   4.4,
+   9.9,
+   0.9
+  ],
+  "tris": 140,
+  "notes": "Switch blades, stretcher bars, frog, check rails, a lever stand and rodding at each end of the double-track section. The merge geometry is a smooth 22 m ramp.",
+  "corrections": []
+ },
+ {
+  "id": "MW-0042",
   "type": "sign",
   "name": "MALDON WEST nameboards",
   "pos": [
@@ -311,7 +338,7 @@
    47.92
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0041.dae",
+  "mesh": "meshes/mw-0042.dae",
   "status": "hypothesis",
   "era": "1889-1957",
   "sources": [
@@ -330,7 +357,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0042",
+  "id": "MW-0043",
   "type": "furniture",
   "name": "Platform benches",
   "pos": [
@@ -339,7 +366,7 @@
    47.92
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0042.dae",
+  "mesh": "meshes/mw-0043.dae",
   "status": "hypothesis",
   "era": "1889-1957",
   "sources": [
@@ -357,7 +384,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0043",
+  "id": "MW-0044",
   "type": "furniture",
   "name": "Milk churns and luggage trolley",
   "pos": [
@@ -366,7 +393,7 @@
    47.92
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0043.dae",
+  "mesh": "meshes/mw-0044.dae",
   "status": "hypothesis",
   "era": "1889-1957",
   "sources": [
@@ -384,7 +411,7 @@
   "corrections": []
  },
  {
-  "id": "MW-0044",
+  "id": "MW-0045",
   "type": "fence",
   "name": "White post-and-rail fence along the cutting tops (NW tile)",
   "pos": [
@@ -393,7 +420,7 @@
    56.79
   ],
   "heading_deg": 0,
-  "mesh": "meshes/mw-0044.dae",
+  "mesh": "meshes/mw-0045.dae",
   "status": "hypothesis",
   "era": "1889-1957",
   "sources": [
